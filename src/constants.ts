@@ -84,6 +84,25 @@ export const PRODUCTS: Product[] = [
     isGift: true
   },
   {
+    id: 'g4',
+    lowStock: true,
+    name: 'Trio of Traditions',
+    category: Category.GIFTING,
+    price: 999,
+    mrp: 1500,
+    weight: 'Gift Hamper',
+    description: 'Three of our most-loved blends in one elegant box — nutrient-rich Dryfruit & Seeds, tangy-sweet Cranberry Mix, and delicate Tender Coconut Vanilla Chips. A perfect introduction to Amie\'s handcrafted mukhwas, beautifully presented for gifting.',
+    image: 'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Cranberry%20Mukhwaas%20Display.png',
+    images: [
+      'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Cranberry%20Mukhwaas%20Display.png',
+      'https://ik.imagekit.io/amieshomemade/Cranberry%20Mix%20Gift%20Box%20Flat%20Lay.png',
+      'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Gift%20Box%20Still%20Life.png',
+    ],
+    ingredients: ['Dryfruit & Seeds (200g)', 'Cranberry Mix (200g)', 'Tender Coconut Vanilla Chips (125g)'],
+    isGift: true,
+    rating: 4.5, reviewCount: 46
+  },
+  {
     id: 'g12',
     lowStock: true,
     name: 'The Festive Elegance Hamper',
@@ -105,25 +124,6 @@ export const PRODUCTS: Product[] = [
       'Decorative Hanging',
     ],
     isGift: true
-  },
-  {
-    id: 'g4',
-    lowStock: true,
-    name: 'Trio of Traditions',
-    category: Category.GIFTING,
-    price: 999,
-    mrp: 1500,
-    weight: 'Gift Hamper',
-    description: 'Three of our most-loved blends in one elegant box — nutrient-rich Dryfruit & Seeds, tangy-sweet Cranberry Mix, and delicate Tender Coconut Vanilla Chips. A perfect introduction to Amie\'s handcrafted mukhwas, beautifully presented for gifting.',
-    image: 'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Cranberry%20Mukhwaas%20Display.png',
-    images: [
-      'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Cranberry%20Mukhwaas%20Display.png',
-      'https://ik.imagekit.io/amieshomemade/Cranberry%20Mix%20Gift%20Box%20Flat%20Lay.png',
-      'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Gift%20Box%20Still%20Life.png',
-    ],
-    ingredients: ['Dryfruit & Seeds (200g)', 'Cranberry Mix (200g)', 'Tender Coconut Vanilla Chips (125g)'],
-    isGift: true,
-    rating: 4.5, reviewCount: 46
   },
   {
     id: 'g5',
