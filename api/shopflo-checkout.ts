@@ -227,7 +227,7 @@ const INTERNAL_TEST_PHONES = new Set(['9054038876', '9909942126', '7842010929'])
 const isInternalTestPhone = (phone?: string): boolean =>
   !!phone && INTERNAL_TEST_PHONES.has(String(phone).replace(/\D/g, '').slice(-10));
 
-async function sendMetaPurchaseBackstop(params: { eventId: string; value: number; name: string; phone: string; email: string; city: string }): Promise<void> {
+async function sendMetaPurchaseBackstop(params: { eventId: string; value: number; name: string; phone: string; email: string; city: string; state?: string; zip?: string }): Promise<void> {
   const PIXEL_ID = process.env.META_PIXEL_ID;
   const ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN;
   if (!PIXEL_ID || !ACCESS_TOKEN) return;
@@ -239,7 +239,12 @@ async function sendMetaPurchaseBackstop(params: { eventId: string; value: number
   const fn = hashField(firstName, normLocation); if (fn) userData.fn = [fn];
   const ln = hashField(lastNameParts.join(' '), normLocation); if (ln) userData.ln = [ln];
   const ct = hashField(params.city, normLocation); if (ct) userData.ct = [ct];
+  const st = hashField(params.state, normLocation); if (st) userData.st = [st];
+  const zp = hashField(params.zip, normLocation); if (zp) userData.zp = [zp];
   const country = hashField('in', normLocation); if (country) userData.country = [country];
+  // Hashed phone doubles as external_id (same as the Razorpay backstop) — raises Meta's
+  // Event Match Quality now that Shopflo orders have no browser-side Purchase.
+  const externalId = hashField(params.phone, normPhone); if (externalId) userData.external_id = [externalId];
 
   const testEventCode = process.env.META_TEST_EVENT_CODE;
   const payload = {
@@ -284,6 +289,7 @@ async function orderWebhook(req: any, res: any) {
   const name = shippingAddr.name || order.billing_address?.name || order.customer?.name || 'Customer';
   const address = [shippingAddr.address1, shippingAddr.address2].filter(Boolean).join(', ');
   const city = shippingAddr.city || '';
+  const state = shippingAddr.province || shippingAddr.state || shippingAddr.province_code || '';
   const pincode = shippingAddr.zip || shippingAddr.pincode || '';
   const grandTotal = Number(order.total_price || order.subtotal_price || 0);
   const lineItems = order.line_items || [];
@@ -328,7 +334,7 @@ async function orderWebhook(req: any, res: any) {
     // connectivity tests, which arrive with no phone/email either — an
     // empty phone can't be matched against INTERNAL_TEST_PHONES at all).
     if (!isInternalTestPhone(phone) && grandTotal > 0) {
-      await sendMetaPurchaseBackstop({ eventId: `shopflo-${shopfloOrderId || orderId}`, value: grandTotal, name, phone, email, city });
+      await sendMetaPurchaseBackstop({ eventId: `shopflo-${shopfloOrderId || orderId}`, value: grandTotal, name, phone, email, city, state, zip: pincode });
     }
 
     try {
