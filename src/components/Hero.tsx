@@ -114,7 +114,7 @@ const Hero: React.FC<HeroProps> = ({ onShopClick, onAboutClick }) => {
 
             <h1 className="text-[#4A3728] serif font-bold leading-[0.92] tracking-[-0.01em] mb-6 sm:mb-8">
               <span className="block text-4xl sm:text-6xl lg:text-7xl animate-in fade-in slide-in-from-bottom-4 duration-700" style={{ animationDelay: '80ms' }}>
-                Ahmedabad's Finest
+                India's Favourite
               </span>
               <span className="block -mt-1 sm:-mt-2 animate-in fade-in slide-in-from-bottom-4 duration-700" style={{ animationDelay: '180ms' }}>
                 <span className="brand-script text-coral text-6xl sm:text-8xl lg:text-9xl leading-none pr-2 align-baseline">Mukhwas</span>
