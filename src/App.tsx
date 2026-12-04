@@ -33,8 +33,8 @@ const PAGE_SEO: Record<string, { title: string; description: string; canonical: 
     title: "Amie's Homemade | Mukhwas & Homemade Delights in Ahmedabad",
     description: "Buy handmade mukhwas, granola, chai masala & dry fruit milk masala online from Ahmedabad. Made fresh in small batches with no preservatives. Pan-India delivery.",
     canonical: "https://amieshomemade.com",
-    ogTitle: "Amie's Homemade | Mukhwas & Homemade Delights in Ahmedabad",
-    ogDescription: "Handmade mukhwas, granola, chai masala & dry fruit milk masala from Ahmedabad. No preservatives. Pan-India delivery.",
+    ogTitle: "Buy Homemade Mukhwas Online | Amie's Homemade",
+    ogDescription: "Handmade mukhwas in small batches: Cranberry Mix, Chatpati Mango, Kharek Coconut Almond, Amla Ginger & more. No preservatives. Delivered across India.",
   },
   shop: {
     title: "Buy Mukhwas & Wellness Treats Online Ahmedabad | Amie's Homemade",
@@ -651,6 +651,10 @@ const App: React.FC = () => {
     let seo = PAGE_SEO[currentPage] || PAGE_SEO.home;
     let ogImage: string | null = null;
     const DEFAULT_OG_IMAGE = 'https://ik.imagekit.io/amieshomemade/Whats-App-Image-2026-02-12-at-18-57-42-1.jpg';
+    // Home page link preview: the mukhwas range photo (matches the static index.html tags).
+    if (currentPage === 'home') {
+      ogImage = 'https://ik.imagekit.io/amieshomemade/067A4324-1.jpg?tr=w-1200:cm-extract,w-1200,h-630,x-0,y-100';
+    }
 
     if (currentPage === 'blog' && currentBlogSlug) {
       const post = getPostBySlug(currentBlogSlug);
