@@ -128,7 +128,7 @@ const Hero: React.FC<HeroProps> = ({ onShopClick, onAboutClick }) => {
               className="text-[#4A3728]/70 text-sm sm:text-lg font-medium leading-relaxed max-w-md mx-auto lg:mx-0 mb-8 sm:mb-10 animate-in fade-in slide-in-from-bottom-3 duration-700"
               style={{ animationDelay: '340ms' }}
             >
-              Traditional recipes, premium ingredients, and handcrafted goodness — from our signature mukhwas to wholesome granola and authentic masalas.
+              Handcrafted mukhwas made in small batches from real ingredients, with no preservatives and no artificial colours. Traditional recipes, a cleaner finish to every meal.
             </p>
 
             <div
