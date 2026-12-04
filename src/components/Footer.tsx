@@ -162,7 +162,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate, onGiftHampersClick }) => {
             </a>
             {/* Amazon availability badge */}
             <a
-              href="https://www.amazon.in/s?k=Amie%27s+Homemade&ref=bl_dp_s_web_0"
+              href="https://surl.lt/gggvon"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-white px-4 py-2 rounded-full hover:scale-105 transition-transform"
