@@ -1064,7 +1064,10 @@ const App: React.FC = () => {
     // Out-of-stock items sink to the bottom of the listing automatically —
     // Array.sort is stable, so everything else keeps its normal order, and
     // an item snaps back to its original spot the moment outOfStock clears.
-    return [...inCategory].sort((a, b) => (a.outOfStock ? 1 : 0) - (b.outOfStock ? 1 : 0));
+    // Everyday Mukhwas Trio (m14) is our "best trial pack for first-time
+    // buyers", so it leads the All and Mukhwas tabs (unless it is out of stock).
+    const pinFirst = (p: Product) => (p.id === 'm14' && !p.outOfStock && (activeCategory === 'All' || activeCategory === Category.MUKHWAS) ? 0 : 1);
+    return [...inCategory].sort((a, b) => pinFirst(a) - pinFirst(b) || (a.outOfStock ? 1 : 0) - (b.outOfStock ? 1 : 0));
   }, [activeCategory]);
 
   const addToCart = useCallback((product: Product, weight?: string, subOptionName?: string, openCart: boolean = false) => {

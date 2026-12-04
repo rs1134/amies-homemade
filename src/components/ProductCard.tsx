@@ -169,7 +169,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onOpen,
           <div className="absolute top-3 left-3">
             <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-emerald-800 text-[9px] font-semibold brand-rounded uppercase tracking-[0.15em] bg-white/85 backdrop-blur-sm ring-1 ring-emerald-600/25">
               <Check size={8} strokeWidth={3} />
-              Best Value
+              Best Trial Pack
             </span>
           </div>
         )}
@@ -179,6 +179,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onOpen,
         <h3 className="text-[15px] sm:text-xl font-bold text-[#4A3728] serif group-hover:text-[#F14E4E] transition-colors leading-tight mb-1.5">
           {product.name}
         </h3>
+
+        {BEST_VALUE_IDS.has(product.id) && !isOOS && (
+          <p className="text-[11px] sm:text-xs font-semibold text-emerald-800 mb-1.5 leading-snug">
+            New here? Not sure what to pick? Start with this.
+          </p>
+        )}
 
         <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
           <span className="text-[15px] sm:text-base font-bold text-[#F14E4E]">₹{displayPrice}</span>
