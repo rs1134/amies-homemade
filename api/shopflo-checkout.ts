@@ -168,6 +168,7 @@ function buildOrderEmailHtml(params: { orderId: string; name: string; itemsSumma
   const itemRows = params.itemsSummary.split('\n').filter(Boolean).map(line =>
     `<tr><td style="padding:6px 0;color:#4A3728;font-size:14px;">${escapeHtml(line)}</td></tr>`
   ).join('');
+  const delivery = params.city.toLowerCase().includes('ahmedabad') ? '1 working day' : '3-5 working days';
   return `
 <div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:600px;margin:0 auto;background:#FFF8EE;">
   <div style="background:#F04E4E;padding:32px 24px;text-align:center;">
@@ -182,6 +183,7 @@ function buildOrderEmailHtml(params: { orderId: string; name: string; itemsSumma
       <tr><td style="font-weight:bold;padding-top:8px;">Grand Total Paid</td><td align="right" style="font-weight:bold;padding-top:8px;color:#F04E4E;">Rs.${params.grandTotal}</td></tr>
     </table>
     <p style="color:#4A3728;font-size:13px;margin-top:20px;"><strong>Delivering to:</strong><br/>${escapeHtml(params.address)}, ${escapeHtml(params.city)}</p>
+    <p style="color:#4A3728;font-size:13px;">Estimated delivery: ${delivery}</p>
     <p style="color:#4A3728;font-size:13px;margin-top:20px;">Questions? Message us on WhatsApp: <a href="https://wa.me/919054038876" style="color:#F04E4E;">+91 90540 38876</a></p>
   </div>
 </div>`.trim();
