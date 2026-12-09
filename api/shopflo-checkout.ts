@@ -164,7 +164,26 @@ const NTFY_TOPIC = 'amies-homemade-9157537842';
 const escapeHtml = (s: any) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
-function buildOrderEmailHtml(params: { orderId: string; name: string; itemsSummary: string; address: string; city: string; grandTotal: number }): string {
+// How the customer is paying. Shopflo's payload is Shopify-style, so we look at
+// financial_status plus every gateway-ish field we know of. Confirmed from the
+// Shopflo dashboard that COD orders show "Payment pending"; the exact payload
+// field that says COD was not verified, so anything we cannot classify is
+// reported as UNKNOWN (never assumed paid).
+type PaymentKind = 'COD' | 'PAID' | 'PENDING' | 'UNKNOWN';
+function detectPayment(order: any): PaymentKind {
+  const gateways = [
+    order.gateway, order.payment_gateway, order.payment_method, order.payment_mode, order.payment_type,
+    ...(Array.isArray(order.payment_gateway_names) ? order.payment_gateway_names : []),
+    ...(Array.isArray(order.transactions) ? order.transactions.map((t: any) => t?.gateway) : []),
+  ].filter(Boolean).join(' ').toLowerCase();
+  if (/\bcod\b|cash|on[\s_-]?delivery/.test(gateways)) return 'COD';
+  const fin = String(order.financial_status || order.payment_status || '').toLowerCase();
+  if (fin === 'paid') return 'PAID';
+  if (fin === 'pending') return 'PENDING';
+  return 'UNKNOWN';
+}
+
+function buildOrderEmailHtml(params: { orderId: string; name: string; itemsSummary: string; address: string; city: string; grandTotal: number; payment: PaymentKind }): string {
   const itemRows = params.itemsSummary.split('\n').filter(Boolean).map(line =>
     `<tr><td style="padding:6px 0;color:#4A3728;font-size:14px;">${escapeHtml(line)}</td></tr>`
   ).join('');
@@ -180,7 +199,7 @@ function buildOrderEmailHtml(params: { orderId: string; name: string; itemsSumma
     <p style="color:#4A3728;font-size:14px;">Thank you for your order! Here's a summary of what you ordered:</p>
     <table width="100%" style="border-top:1px solid #4A372820;border-bottom:1px solid #4A372820;margin:16px 0;">${itemRows}</table>
     <table width="100%" style="font-size:14px;color:#4A3728;">
-      <tr><td style="font-weight:bold;padding-top:8px;">Grand Total Paid</td><td align="right" style="font-weight:bold;padding-top:8px;color:#F04E4E;">Rs.${params.grandTotal}</td></tr>
+      <tr><td style="font-weight:bold;padding-top:8px;">${params.payment === 'PAID' ? 'Grand Total Paid' : params.payment === 'COD' ? 'Grand Total (Pay on Delivery)' : 'Order Total'}</td><td align="right" style="font-weight:bold;padding-top:8px;color:#F04E4E;">Rs.${params.grandTotal}</td></tr>
     </table>
     <p style="color:#4A3728;font-size:13px;margin-top:20px;"><strong>Delivering to:</strong><br/>${escapeHtml(params.address)}, ${escapeHtml(params.city)}</p>
     <p style="color:#4A3728;font-size:13px;">Estimated delivery: ${delivery}</p>
@@ -189,7 +208,7 @@ function buildOrderEmailHtml(params: { orderId: string; name: string; itemsSumma
 </div>`.trim();
 }
 
-async function sendOrderConfirmationEmail(params: { to: string; orderId: string; name: string; itemsSummary: string; address: string; city: string; grandTotal: number }) {
+async function sendOrderConfirmationEmail(params: { to: string; orderId: string; name: string; itemsSummary: string; address: string; city: string; grandTotal: number; payment: PaymentKind }) {
   const RESEND_KEY = process.env.RESEND_API_KEY;
   if (!RESEND_KEY) return;
   try {
@@ -295,6 +314,8 @@ async function orderWebhook(req: any, res: any) {
   const pincode = shippingAddr.zip || shippingAddr.pincode || '';
   const grandTotal = Number(order.total_price || order.subtotal_price || 0);
   const lineItems = order.line_items || [];
+  const payment = detectPayment(order);
+  console.log(`[shopflo-checkout/order-webhook] payment=${payment} financial_status=${order.financial_status} gateway=${order.gateway} gateways=${JSON.stringify(order.payment_gateway_names)} method=${order.payment_method}`);
 
   if (!address || !city) {
     console.error('[shopflo-checkout/order-webhook] Missing shipping address fields in payload — check field names against a real webhook and adjust this handler.');
@@ -354,6 +375,10 @@ async function orderWebhook(req: any, res: any) {
         itemsSummary,
         ``,
         `GRAND TOTAL: Rs.${grandTotal}`,
+        payment === 'COD' ? `PAYMENT: CASH ON DELIVERY - COLLECT Rs.${grandTotal}`
+          : payment === 'PAID' ? `PAYMENT: PAID ONLINE`
+          : payment === 'PENDING' ? `PAYMENT: PENDING (likely COD) - check Shopflo`
+          : `PAYMENT: UNKNOWN - check Shopflo`,
         `---------------------------`,
       ].join('\n');
       const ntfyRes = await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
@@ -361,7 +386,7 @@ async function orderWebhook(req: any, res: any) {
         body: message,
         headers: {
           'Content-Type': 'text/plain; charset=utf-8',
-          'Title': toHeaderSafe(`New Order: ${name} (Rs. ${grandTotal})`),
+          'Title': toHeaderSafe(`${payment === 'PAID' ? 'PAID' : payment === 'UNKNOWN' ? 'CHECK' : 'COD'} Order: ${name} (Rs. ${grandTotal})`),
           'Priority': 'high',
           'Tags': 'shopping_cart,package,star',
         },
@@ -375,7 +400,7 @@ async function orderWebhook(req: any, res: any) {
     if (FAST2SMS_KEY && phone) {
       try {
         const mobile = String(phone).replace(/[\s\-\(\)]/g, '').replace(/^\+?91/, '').slice(-10);
-        const smsText = `Amie's Homemade: Order ${orderId} confirmed! Amount: Rs.${grandTotal}. Questions? WhatsApp +91 90540 38876`;
+        const smsText = `Amie's Homemade: Order ${orderId} confirmed! Amount: Rs.${grandTotal}${payment === 'COD' || payment === 'PENDING' ? ' (pay on delivery)' : ''}. Questions? WhatsApp +91 90540 38876`;
         const smsRes = await fetch('https://www.fast2sms.com/dev/bulkV2', {
           method: 'POST',
           headers: { 'authorization': FAST2SMS_KEY, 'Content-Type': 'application/json' },
@@ -389,7 +414,7 @@ async function orderWebhook(req: any, res: any) {
     }
 
     if (email) {
-      await sendOrderConfirmationEmail({ to: email, orderId, name, itemsSummary, address, city, grandTotal });
+      await sendOrderConfirmationEmail({ to: email, orderId, name, itemsSummary, address, city, grandTotal, payment });
     }
 
     return res.status(200).json({ success_url: successUrl, platform_order_id: orderId });
