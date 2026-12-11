@@ -1130,7 +1130,7 @@ const App: React.FC = () => {
             const imgOf = (id: string) => PRODUCTS.find(p => p.id === id)?.image ?? '';
             const header: Record<string, { title: string; subtitle: string }> = {
               All: { title: 'Shop All', subtitle: 'Small-batch mukhwas and wholesome treats, made with real ingredients.' },
-              [Category.MUKHWAS]: { title: 'Mukhwas', subtitle: 'Handcrafted in small batches, with real ingredients and no preservatives.' },
+              [Category.MUKHWAS]: { title: 'Handcrafted Mukhwas', subtitle: 'Handcrafted in small batches, with real ingredients and no preservatives.' },
               [Category.WELLNESS]: { title: 'Health & Wellness', subtitle: 'Wholesome everyday staples, made the homemade way.' },
               [Category.GIFTING]: { title: 'Festive Gift Hampers', subtitle: 'Thoughtfully curated hampers for every celebration.' },
             };
