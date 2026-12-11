@@ -22,11 +22,6 @@ const REELS: ReelVideo[] = [
     title: 'Made for Those Who Love Authentic Mukhwas',
   },
   {
-    id: 'reel-2',
-    url: 'https://ik.imagekit.io/amieshomemade/0A3E902E-498B-4FA2-9191-E882D1649588%20(1)%20(1).mp4',
-    title: 'Freshly Made, Straight From Ahmedabad',
-  },
-  {
     id: 'reel-7',
     url: 'https://ik.imagekit.io/amieshomemade/finall.mp4',
     // Explicit poster: ImageKit's auto-thumbnail grabs frame 0, which is a
@@ -35,25 +30,9 @@ const REELS: ReelVideo[] = [
     title: 'Loved by Customers, Batch After Batch',
   },
   {
-    id: 'reel-3',
-    url: 'https://ik.imagekit.io/amieshomemade/Amies%20homemade%20hamper%20(1)%20(1)%20(1).mp4',
-    title: 'Beautifully Packed, Ready to Gift',
-  },
-  {
     id: 'reel-4',
     url: 'https://ik.imagekit.io/amieshomemade/8ec7a427f345417689013b4078d6e88b.mp4',
     title: 'Handcrafted With Love, Every Batch',
-  },
-  {
-    id: 'reel-5',
-    url: 'https://ik.imagekit.io/amieshomemade/7a211d6446bc4f6bbc29512093ce6f74.mp4',
-    title: 'Real Ingredients, No Shortcuts',
-  },
-  {
-    id: 'reel-6',
-    url: 'https://pylrhmzbpym3sbxd.public.blob.vercel-storage.com/06B02CB0-E532-400D-B460-0C4AC34E8F51%20%281%29%20%281%29.mp4',
-    poster: 'https://pylrhmzbpym3sbxd.public.blob.vercel-storage.com/video6-poster-v2.jpg',
-    title: 'Straight From the Kitchen',
   },
   {
     id: 'reel-8',
@@ -139,7 +118,7 @@ const VideoGallery: React.FC<GalleryProps> = ({ onShopMukhwas }) => {
     <section className="py-16 sm:py-20 px-4 bg-[#FFF1E3]">
       <div className="max-w-7xl mx-auto">
         <h2 className="title-wave text-3xl sm:text-5xl font-bold serif text-[#2F1C1A] text-center mb-10 sm:mb-14">
-          The Buzz Around Amie's Homemade
+          Watch &amp; Shop
         </h2>
         <div ref={trackRef} className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide">
           {REELS.map(reel => <ReelCard key={reel.id} reel={reel} onShopMukhwas={onShopMukhwas} />)}
