@@ -1411,7 +1411,7 @@ const App: React.FC = () => {
           {/* Real customer message screenshots (or the Google fallback) sit before the video gallery and replace the Google testimonials once any are added to src/realReviews.ts */}
           {REAL_REVIEWS.length > 0 ? <RealCustomerReviews /> : <Reviews />}
 
-          <VideoGallery onAddToCart={(p, w) => addToCart(p, w, undefined, false)} onOpenProduct={openProduct} />
+          <VideoGallery onShopMukhwas={() => navigateToCategory(Category.MUKHWAS)} />
 
           {/* ── Meet the Maker — founder trust section ──────────────────────── */}
           <section className="relative bg-gradient-to-b from-[#FFF8EE] via-[#E5EBDB] to-[#FFF8EE] py-16 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
