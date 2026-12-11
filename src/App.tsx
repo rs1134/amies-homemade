@@ -1535,6 +1535,7 @@ const App: React.FC = () => {
         onCartClick={() => setIsCartOpen(true)}
         onNavigate={navigate}
         onGiftHampersClick={() => navigateToCategory(Category.GIFTING)}
+        onMukhwasClick={() => navigateToCategory(Category.MUKHWAS)}
         onSearchOpen={() => setIsSearchOpen(true)}
         currentPage={currentPage}
         isGiftingActive={currentPage === 'shop' && activeCategory === Category.GIFTING}
