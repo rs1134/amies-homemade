@@ -65,7 +65,7 @@ export default function BannerCarousel({ onAction }: Props) {
 
   return (
     <section
-      className="relative pt-[66px] md:pt-[82px] bg-[#FFF1E3]"
+      className="relative pt-[66px] md:pt-[82px] bg-white"
       aria-roledescription="carousel"
       aria-label="Featured"
       onMouseEnter={pause}
