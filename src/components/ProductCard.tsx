@@ -2,10 +2,10 @@ import React, { useState, useRef } from 'react';
 import { Plus, Minus, Check, ImageOff, Images } from 'lucide-react';
 import { Product } from '../types.ts';
 
-const BESTSELLER_IDS = new Set(['m5', 'm11', 'm4', 'sf3', 'hw1', 'sm2', 'm1']);
+export const BESTSELLER_IDS = new Set(['m5', 'm11', 'm4', 'sf3', 'hw1', 'sm2', 'm1']);
 // Combo pack — best worth-for-money in the range, so it gets its own badge
 // instead of (or alongside) Bestseller.
-const BEST_VALUE_IDS = new Set(['m14']);
+export const BEST_VALUE_IDS = new Set(['m14']);
 
 const ikImg = (url: string, w: number) => {
   if (!url.includes('ik.imagekit.io')) return url;

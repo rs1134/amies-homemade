@@ -18,7 +18,7 @@ import Cart from './components/Cart.tsx';
 import Footer from './components/Footer.tsx';
 import Reviews from './components/Reviews.tsx';
 import RealCustomerReviews from './components/RealCustomerReviews.tsx';
-import BestsellerCard from './components/BestsellerCard.tsx';
+import ProductTile from './components/ProductTile.tsx';
 import { REAL_REVIEWS } from './realReviews.ts';
 import VideoGallery from './components/VideoGallery.tsx';
 import AreaDeliveryPage from './components/AreaDeliveryPage.tsx';
@@ -1332,6 +1332,18 @@ const App: React.FC = () => {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-10">
             {filteredProducts.map(product => {
+              // All, Mukhwas and Health & Wellness use the new card layout.
+              if (activeCategory === 'All' || activeCategory === Category.MUKHWAS || activeCategory === Category.WELLNESS) {
+                return (
+                  <ProductTile
+                    key={product.id}
+                    product={product}
+                    href={`/${product.category === Category.GIFTING ? 'gifting' : 'shop'}/${slugify(product.name)}`}
+                    onOpen={openProduct}
+                    onAddToCart={(p, w) => addToCart(p, w, undefined, false)}
+                  />
+                );
+              }
               const cartIndex = cart.findIndex(item => item.id === product.id && item.selectedWeight === product.weight && !item.selectedSubOption);
               return (
                 <ProductCard
@@ -1557,13 +1569,13 @@ const App: React.FC = () => {
                   const product = PRODUCTS.find(p => p.id === id);
                   if (!product || !isProductVisible(product)) return null;
                   return (
-                    <BestsellerCard
+                    <ProductTile
                       key={product.id}
                       product={product}
                       badge={badge}
                       href={`/${product.category === Category.GIFTING ? 'gifting' : 'shop'}/${slugify(product.name)}`}
                       onOpen={openProduct}
-                      onAddToCart={(p) => addToCart(p, undefined, undefined, false)}
+                      onAddToCart={(p, w) => addToCart(p, w, undefined, false)}
                     />
                   );
                 })}
