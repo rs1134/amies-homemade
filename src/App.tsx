@@ -17,6 +17,8 @@ import ShopfloCheckoutView from './components/ShopfloCheckoutView.tsx';
 import Cart from './components/Cart.tsx';
 import Footer from './components/Footer.tsx';
 import Reviews from './components/Reviews.tsx';
+import RealCustomerReviews from './components/RealCustomerReviews.tsx';
+import { REAL_REVIEWS } from './realReviews.ts';
 import VideoGallery from './components/VideoGallery.tsx';
 import AreaDeliveryPage from './components/AreaDeliveryPage.tsx';
 import CityDeliveryPage from './components/CityDeliveryPage.tsx';
@@ -1658,7 +1660,8 @@ const App: React.FC = () => {
             </div>
           </section>
 
-          <Reviews />
+          {/* Real customer message screenshots replace the Google testimonials once any are added to src/realReviews.ts */}
+          {REAL_REVIEWS.length > 0 ? <RealCustomerReviews /> : <Reviews />}
         </>
       );
     }
