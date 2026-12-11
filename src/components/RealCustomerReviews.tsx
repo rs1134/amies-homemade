@@ -42,7 +42,7 @@ export default function RealCustomerReviews() {
 
   return (
     <section className="bg-[#FDF6EE] py-16 sm:py-24 overflow-hidden" aria-label="Real customer reviews">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
         {/* Banner */}
         <div className="flex justify-center mb-10 sm:mb-14">
           <h2

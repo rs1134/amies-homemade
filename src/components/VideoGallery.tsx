@@ -123,7 +123,7 @@ const VideoGallery: React.FC<GalleryProps> = ({ onShopMukhwas }) => {
         <div ref={trackRef} className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide">
           {REELS.map(reel => <ReelCard key={reel.id} reel={reel} onShopMukhwas={onShopMukhwas} />)}
         </div>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex justify-center gap-3 xl:hidden">
           <button onClick={() => scrollBy(-1)} aria-label="Previous videos" className="w-12 h-10 rounded-lg border-2 border-[#2F1C1A] bg-white text-[#2F1C1A] flex items-center justify-center shadow-[2px_2px_0_#2F1C1A] active:translate-y-px active:shadow-none transition">
             <ArrowLeft size={20} />
           </button>

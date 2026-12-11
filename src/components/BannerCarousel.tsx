@@ -107,17 +107,26 @@ export default function BannerCarousel({ onAction }: Props) {
             className="w-full shrink-0 snap-center flex justify-center cursor-pointer"
             aria-label={`${b.alt} (${i + 1} of ${count})`}
           >
-            <div className="relative w-full md:w-auto flex flex-col items-center pb-9">
-              <img
-                src={ik(b.src, 1000)}
-                alt={b.alt}
-                width={b.width}
-                height={b.height}
-                className="w-full h-auto md:w-auto md:max-h-[calc(100vh-130px)]"
-                loading={i === 0 ? 'eager' : 'lazy'}
-                fetchPriority={i === 0 ? 'high' : undefined}
-              />
-              <span className="brand-rounded relative -mt-7 bg-[#F14E4E] text-white text-lg sm:text-xl font-bold uppercase tracking-wide px-10 sm:px-14 py-3 sm:py-3.5 rounded-xl border-2 border-[#8F1D1D] shadow-[3px_3px_0_#8F1D1D] whitespace-nowrap">
+            <div className="relative w-full flex flex-col items-center pb-9">
+              <div className="relative w-full flex justify-center overflow-hidden">
+                {/* Desktop only: the same picture, blown up and blurred, fills the side space so square/portrait creatives don't float in empty margins. */}
+                <img
+                  src={ik(b.src, 400)}
+                  alt=""
+                  aria-hidden="true"
+                  className="hidden md:block absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-80 pointer-events-none"
+                />
+                <img
+                  src={ik(b.src, 1000)}
+                  alt={b.alt}
+                  width={b.width}
+                  height={b.height}
+                  className="relative w-full h-auto md:w-auto md:max-h-[min(76vh,700px)]"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={i === 0 ? 'high' : undefined}
+                />
+              </div>
+              <span className="brand-rounded relative -mt-7 md:-mt-8 bg-[#F14E4E] text-white text-lg sm:text-xl font-bold uppercase tracking-wide px-10 sm:px-14 py-3 sm:py-3.5 rounded-xl border-2 border-[#8F1D1D] shadow-[3px_3px_0_#8F1D1D] whitespace-nowrap">
                 Shop Now
               </span>
             </div>
