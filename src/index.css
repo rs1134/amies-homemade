@@ -183,3 +183,10 @@ h3:not(.keep-case) {
 @media (min-width: 1024px) {
   .title-wave-left-lg::after { margin-left: 0 !important; margin-right: auto !important; }
 }
+
+/* Script-font words inside headings must stay in normal case — Pacifico in capitals is unreadable. */
+h1 .brand-script, h2 .brand-script, h3 .brand-script,
+h1 .brand-devanagari, h2 .brand-devanagari, h3 .brand-devanagari {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
