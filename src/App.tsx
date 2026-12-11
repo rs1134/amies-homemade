@@ -6,7 +6,7 @@ import { CITY_MAP } from './cities.ts';
 import { trackMetaEvent } from './metaTracking.ts';
 import Navbar from './components/Navbar.tsx';
 import SearchOverlay from './components/SearchOverlay.tsx';
-import Hero from './components/Hero.tsx';
+import BannerCarousel from './components/BannerCarousel.tsx';
 import FirstOrderOfferPopup from './components/FirstOrderOfferPopup.tsx';
 import ProductCard from './components/ProductCard.tsx';
 import ProductDetail from './components/ProductDetail.tsx';
@@ -1366,9 +1366,12 @@ const App: React.FC = () => {
       );
       default: return (
         <>
-          <Hero
-            onShopClick={() => navigate('shop')}
-            onAboutClick={() => navigate('about')}
+          <BannerCarousel
+            onAction={(a) => {
+              if (a === 'mukhwas') navigateToCategory(Category.MUKHWAS);
+              else if (a === 'gifting') navigateToCategory(Category.GIFTING);
+              else navigate(a);
+            }}
           />
           {/* ── Featured Products ───────────────────────────────────────────── */}
           <section className="py-16 sm:py-24 px-4 bg-white">

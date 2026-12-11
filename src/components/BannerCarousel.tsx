@@ -1,0 +1,120 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+interface Banner {
+  src: string;
+  alt: string;
+  /** Where a tap on the banner goes. */
+  action: 'shop' | 'mukhwas' | 'about' | 'gifting';
+}
+
+const IK = 'https://ik.imagekit.io/amieshomemade';
+// Add new creatives here (up to ~8). Portrait 2:3 works best on phones.
+const BANNERS: Banner[] = [
+  {
+    src: `${IK}/Amie_s%20Homemade%20Clean-Label%20Mukhwas%20Collection%20(1).png`,
+    alt: "Amie's Homemade — India's first clean-label mukhwas brand. No artificial colours, no preservatives, no artificial flavours. Discover the collection.",
+    action: 'shop',
+  },
+];
+
+const AUTOPLAY_MS = 5000;
+
+const ik = (url: string, w: number) => `${url}?tr=w-${w},q-80,f-auto`;
+
+interface Props {
+  onAction: (action: Banner['action']) => void;
+}
+
+// Home-page hero: auto-rotating banner creatives (swipeable on phones),
+// replacing the old static hero. One banner = no dots/arrows/autoplay.
+export default function BannerCarousel({ onAction }: Props) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const pausedRef = useRef(false);
+  const count = BANNERS.length;
+
+  const goTo = useCallback((i: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const idx = (i + count) % count;
+    el.scrollTo({ left: idx * el.clientWidth, behavior: 'smooth' });
+  }, [count]);
+
+  // Track which slide is showing (works for swipes and programmatic scrolls).
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (!el || !el.clientWidth) return;
+    setActive(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  useEffect(() => {
+    if (count < 2) return;
+    const id = setInterval(() => {
+      if (pausedRef.current || document.hidden) return;
+      const el = trackRef.current;
+      if (!el) return;
+      const cur = Math.round(el.scrollLeft / el.clientWidth);
+      goTo(cur + 1);
+    }, AUTOPLAY_MS);
+    return () => clearInterval(id);
+  }, [count, goTo]);
+
+  const pause = () => { pausedRef.current = true; };
+  const resume = () => { pausedRef.current = false; };
+
+  return (
+    <section
+      className="relative pt-[66px] md:pt-[82px] bg-[#FFF1E3]"
+      aria-roledescription="carousel"
+      aria-label="Featured"
+      onMouseEnter={pause}
+      onMouseLeave={resume}
+      onTouchStart={pause}
+      onTouchEnd={() => setTimeout(resume, 4000)}
+    >
+      <h1 className="sr-only">Amie's Homemade — India's First Clean-Label Mukhwas Brand</h1>
+      <div ref={trackRef} onScroll={onScroll} className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide">
+        {BANNERS.map((b, i) => (
+          <button
+            key={b.src}
+            onClick={() => onAction(b.action)}
+            className="w-full shrink-0 snap-center flex justify-center cursor-pointer"
+            aria-label={`${b.alt} (${i + 1} of ${count})`}
+          >
+            <img
+              src={ik(b.src, 1000)}
+              alt={b.alt}
+              width={1024}
+              height={1536}
+              className="w-full h-auto md:w-auto md:max-h-[calc(100vh-130px)]"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : undefined}
+            />
+          </button>
+        ))}
+      </div>
+
+      {count > 1 && (
+        <>
+          <button onClick={() => goTo(active - 1)} aria-label="Previous banner" className="hidden md:flex absolute left-4 top-1/2 w-11 h-11 items-center justify-center rounded-full bg-white/90 shadow text-[#2F1C1A] hover:bg-white">
+            <ChevronLeft size={22} />
+          </button>
+          <button onClick={() => goTo(active + 1)} aria-label="Next banner" className="hidden md:flex absolute right-4 top-1/2 w-11 h-11 items-center justify-center rounded-full bg-white/90 shadow text-[#2F1C1A] hover:bg-white">
+            <ChevronRight size={22} />
+          </button>
+          <div className="absolute bottom-3 inset-x-0 flex justify-center gap-2">
+            {BANNERS.map((b, i) => (
+              <button
+                key={b.src}
+                onClick={() => goTo(i)}
+                aria-label={`Go to banner ${i + 1}`}
+                className={`h-2 rounded-full transition-all ${i === active ? 'w-6 bg-[#F14E4E]' : 'w-2 bg-[#4A3728]/30'}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
