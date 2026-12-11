@@ -7,6 +7,7 @@ import { trackMetaEvent } from './metaTracking.ts';
 import Navbar from './components/Navbar.tsx';
 import SearchOverlay from './components/SearchOverlay.tsx';
 import BannerCarousel from './components/BannerCarousel.tsx';
+import Hero from './components/Hero.tsx';
 import FirstOrderOfferPopup from './components/FirstOrderOfferPopup.tsx';
 import ProductCard from './components/ProductCard.tsx';
 import ProductDetail from './components/ProductDetail.tsx';
@@ -276,6 +277,14 @@ const App: React.FC = () => {
   const productOriginRef = useRef<{ page: string; category: Category | 'All' } | null>(null);
   const [orderComplete, setOrderComplete] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  // md breakpoint (768px): desktop shows the original hero, phones show the banner carousel.
+  const [isDesktopHome, setIsDesktopHome] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const on = () => setIsDesktopHome(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   const [addedToast, setAddedToast] = useState<string | null>(null);
   // Small "Chat with us" bubble over the floating WhatsApp button. On mobile the
   // button is icon-only (the text pill is sm+ only), so this nudges people to
@@ -1366,13 +1375,21 @@ const App: React.FC = () => {
       );
       default: return (
         <>
-          <BannerCarousel
-            onAction={(a) => {
-              if (a === 'mukhwas') navigateToCategory(Category.MUKHWAS);
-              else if (a === 'gifting') navigateToCategory(Category.GIFTING);
-              else navigate(a);
-            }}
-          />
+          {/* Desktop keeps the original text hero; phones get the rotating banner carousel. */}
+          {isDesktopHome ? (
+            <Hero
+              onShopClick={() => navigate('shop')}
+              onAboutClick={() => navigate('about')}
+            />
+          ) : (
+            <BannerCarousel
+              onAction={(a) => {
+                if (a === 'mukhwas') navigateToCategory(Category.MUKHWAS);
+                else if (a === 'gifting') navigateToCategory(Category.GIFTING);
+                else navigate(a);
+              }}
+            />
+          )}
           {/* ── Featured Products ───────────────────────────────────────────── */}
           <section className="py-16 sm:py-24 px-4 bg-white">
             <div className="max-w-7xl mx-auto">
