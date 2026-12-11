@@ -97,29 +97,20 @@ const Navbar: React.FC<NavbarProps> = ({ cartCount, onCartClick, onNavigate, onG
             </button>
           </div>
 
-          {/* Banner */}
-          <div className="relative h-44 shrink-0 overflow-hidden">
+          {/* Banner: the "Mukhwas, Reimagined" poster, tappable */}
+          <button
+            onClick={() => { onMukhwasClick(); setIsOpen(false); }}
+            aria-label="Shop mukhwas"
+            className="block shrink-0 px-4 active:opacity-90 transition"
+          >
             <img
-              src="https://ik.imagekit.io/amieshomemade/067A4324-1.jpg?tr=w-900,q-80,f-auto"
-              alt="Amie's Homemade mukhwas range"
-              className="absolute inset-0 w-full h-full object-cover"
-              width={900}
-              height={450}
+              src="/menu-banner.webp"
+              alt="Mukhwas, reimagined. No artificial colours, no artificial flavours, no preservatives. Explore the range."
+              className="w-full h-auto rounded-xl"
+              width={800}
+              height={1000}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#2A1810]/90 via-[#2A1810]/55 to-transparent" />
-            <div className="relative h-full px-5 flex flex-col justify-center items-start gap-3 max-w-[62%]">
-              <p className="text-white leading-tight">
-                <span className="block text-lg font-extrabold uppercase tracking-wide text-[#FBD15B]">Handcrafted mukhwas</span>
-                <span className="block text-sm opacity-90">made in small batches</span>
-              </p>
-              <button
-                onClick={() => { onMukhwasClick(); setIsOpen(false); }}
-                className="bg-[#F14E4E] text-white text-xs font-extrabold uppercase tracking-wide px-6 py-2.5 rounded-lg active:scale-95 transition"
-              >
-                Shop now
-              </button>
-            </div>
-          </div>
+          </button>
 
           {/* Links */}
           <ul className="px-6 pt-2 brand-rounded">
@@ -133,7 +124,7 @@ const Navbar: React.FC<NavbarProps> = ({ cartCount, onCartClick, onNavigate, onG
                 <a
                   href={item.href}
                   onClick={(e) => { e.preventDefault(); item.go(); setIsOpen(false); }}
-                  className="flex items-center justify-between py-5 text-xl font-extrabold uppercase tracking-wide text-[#4A3728]"
+                  className="flex items-center justify-between py-4 text-xl font-extrabold uppercase tracking-wide text-[#4A3728]"
                 >
                   {item.label}
                   {item.arrow && <ChevronRight size={18} className="text-[#4A3728]/60" />}
