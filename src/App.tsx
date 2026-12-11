@@ -18,6 +18,7 @@ import Cart from './components/Cart.tsx';
 import Footer from './components/Footer.tsx';
 import Reviews from './components/Reviews.tsx';
 import RealCustomerReviews from './components/RealCustomerReviews.tsx';
+import BestsellerCard from './components/BestsellerCard.tsx';
 import { REAL_REVIEWS } from './realReviews.ts';
 import VideoGallery from './components/VideoGallery.tsx';
 import AreaDeliveryPage from './components/AreaDeliveryPage.tsx';
@@ -1544,43 +1545,27 @@ const App: React.FC = () => {
                   Shop All Products <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
-                {(['m10', 'm2', 'm4', 'sf3', 'hw1', 'sm1'] as const).map(id => {
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+                {([
+                  { id: 'm14', tag: '3 Mukhwas in 1 Combo', badge: 'Best Trial Pack' },
+                  { id: 'm1', tag: 'Amla · Ginger · Black Pepper' },
+                  { id: 'sf3', tag: 'Kharek · Coconut · Almond' },
+                  { id: 'm4', tag: 'Coconut · Vanilla' },
+                  { id: 'm11', tag: 'Amla · Ginger · Beet' },
+                  { id: 'm5', tag: 'Cranberry · Black Grapes · Anardana' },
+                ] as { id: string; tag: string; badge?: string }[]).map(({ id, tag, badge }) => {
                   const product = PRODUCTS.find(p => p.id === id);
                   if (!product || !isProductVisible(product)) return null;
                   return (
-                    <a
+                    <BestsellerCard
                       key={product.id}
+                      product={product}
+                      tag={tag}
+                      badge={badge}
                       href={`/${product.category === Category.GIFTING ? 'gifting' : 'shop'}/${slugify(product.name)}`}
-                      onClick={(e) => { e.preventDefault(); openProduct(product); }}
-                      className="group cursor-pointer bg-white rounded-[2rem] overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-[#4A3728]/8 flex flex-col"
-                    >
-                      <div className="relative overflow-hidden bg-[#FFF9F0] aspect-square">
-                        <img
-                          src={ikImg(product.image, 500)}
-                          srcSet={`${ikImg(product.image, 350)} 350w, ${ikImg(product.image, 600)} 600w`}
-                          sizes="(max-width: 640px) 45vw, 30vw"
-                          alt={product.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                      <div className="p-4 sm:p-5 flex flex-col gap-2 flex-1">
-                        <h3 className="font-bold serif text-[#4A3728] text-sm sm:text-base leading-tight">{product.name}</h3>
-                        <p className="text-coral font-black text-base">₹{product.price} <span className="text-[#4A3728]/40 font-medium text-xs">/ {product.weight}</span></p>
-                        <button
-                          onClick={e => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            product.subOptions ? openProduct(product) : addToCart(product, undefined, undefined, false);
-                          }}
-                          className="mt-auto w-full py-3 border border-[#F14E4E] bg-[#F14E4E] text-white text-[10px] sm:text-[11px] font-bold rounded-full shadow-md shadow-[#F14E4E]/30 hover:bg-[#d43d3d] hover:border-[#d43d3d] hover:shadow-lg hover:shadow-[#F14E4E]/40 transition-all duration-300 active:scale-95"
-                        >
-                          {product.subOptions ? 'Choose Options' : '+ Add to Cart'}
-                        </button>
-                      </div>
-                    </a>
+                      onOpen={openProduct}
+                      onAddToCart={(p) => addToCart(p, undefined, undefined, false)}
+                    />
                   );
                 })}
               </div>
