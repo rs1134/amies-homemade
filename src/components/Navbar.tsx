@@ -127,7 +127,7 @@ const Navbar: React.FC<NavbarProps> = ({ cartCount, onCartClick, onNavigate, onG
               { label: 'Shop All', href: '/shop', go: () => onNavigate('shop'), arrow: true },
               { label: 'Premium Mukhwas', href: '/shop/mukhwas', go: onMukhwasClick },
               { label: 'Festive Gifting', href: '/shop/hampers', go: onGiftHampersClick },
-              { label: 'Our Stories', href: '/about', go: () => onNavigate('about') },
+              { label: 'Our Story', href: '/about', go: () => onNavigate('about') },
             ].map(item => (
               <li key={item.label} className="border-b border-[#4A3728]/10">
                 <a
@@ -141,23 +141,6 @@ const Navbar: React.FC<NavbarProps> = ({ cartCount, onCartClick, onNavigate, onG
               </li>
             ))}
           </ul>
-
-          {/* Secondary links + WhatsApp */}
-          <div className="mt-auto px-6 pb-8 pt-6">
-            <div className="flex justify-center gap-6 text-xs font-bold uppercase tracking-widest text-[#4A3728]/60 mb-5 brand-rounded">
-              <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); setIsOpen(false); }}>Contact</a>
-              <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigate('blog'); setIsOpen(false); }}>Blog</a>
-              <a href="/faq" onClick={(e) => { e.preventDefault(); onNavigate('faq'); setIsOpen(false); }}>FAQ</a>
-            </div>
-            <a
-              href="https://wa.me/919054038876"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full text-center bg-[#F14E4E] text-white font-extrabold uppercase tracking-wide py-4 rounded-lg shadow-md active:scale-[0.98] transition brand-rounded"
-            >
-              Chat on WhatsApp
-            </a>
-          </div>
         </div>,
         document.body
       )}
