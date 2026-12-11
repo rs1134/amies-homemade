@@ -21,6 +21,20 @@ const BANNERS: Banner[] = [
     action: 'shop',
   },
   {
+    src: '/banners/banner-03.webp',
+    alt: "Everyone's reaching for this — Amie's Homemade mukhwas jars held up against a yellow background.",
+    width: 1024,
+    height: 1024,
+    action: 'mukhwas',
+  },
+  {
+    src: '/banners/banner-04.webp',
+    alt: "Amie's Homemade mukhwas jars on an escalator: no added preservatives, no artificial colours, no artificial flavours.",
+    width: 1024,
+    height: 1024,
+    action: 'mukhwas',
+  },
+  {
     src: '/banners/banner-02.webp',
     alt: "Hands holding Amie's Homemade mukhwas jars — Kharek Coconut Almond, Cranberry Mix and Tender Coconut Vanilla Chips.",
     width: 1024,
