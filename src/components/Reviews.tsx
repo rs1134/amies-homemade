@@ -93,10 +93,9 @@ export default function Reviews() {
           <p className="text-xs font-bold tracking-[0.2em] text-[#F14E4E] uppercase mb-3">
             Testimonials
           </p>
-          <h2 className="text-4xl sm:text-5xl font-bold text-[#4A3728] mb-4">
+          <h2 className="title-wave text-4xl sm:text-5xl font-bold text-[#4A3728] mb-6">
             Kind Words From Our Community
           </h2>
-          <div className="w-12 h-0.5 bg-[#F14E4E] mx-auto mb-6" />
 
           {/* Google rating summary */}
           {data && data.rating != null && (

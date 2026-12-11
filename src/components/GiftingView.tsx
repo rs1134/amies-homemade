@@ -329,8 +329,7 @@ const GiftingView: React.FC<GiftingViewProps> = ({ onAddToCart, onSelectProduct,
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-32">
         <div className="text-center mb-10 sm:mb-32">
           <span className="brand-rounded text-coral font-bold text-xs uppercase tracking-[0.3em] block mb-4 sm:mb-6">Diwali Collection</span>
-          <h2 className="text-3xl sm:text-5xl lg:text-7xl font-bold serif text-[#4A3728]">Diwali Hampers for Every Occasion</h2>
-          <div className="w-24 h-2 bg-[#D4AF37] mx-auto rounded-full mt-8 shadow-sm"></div>
+          <h2 className="title-wave text-3xl sm:text-5xl lg:text-7xl font-bold serif text-[#4A3728]">Diwali Hampers for Every Occasion</h2>
           <p className="mt-10 text-[#4A3728]/50 max-w-2xl mx-auto brand-rounded font-bold uppercase text-[10px] tracking-[0.2em] leading-relaxed">
             Handpicked hampers for the people who mean everything, this Diwali. <br/>Beautifully packaged, ready to gift.
           </p>

@@ -154,8 +154,7 @@ const AreaPage: React.FC<{ area: DeliveryArea; onShopClick: () => void; onNaviga
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <span className="brand-rounded text-coral font-bold text-xs uppercase tracking-[0.3em] block mb-4">Most Loved</span>
-            <h2 className="text-3xl sm:text-4xl font-bold serif text-[#4A3728]">Popular in {area.name}</h2>
-            <div className="w-12 h-1 bg-coral rounded-full mx-auto mt-4" />
+            <h2 className="title-wave text-3xl sm:text-4xl font-bold serif text-[#4A3728]">Popular in {area.name}</h2>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {SHOWCASE_PRODUCTS.map(product => (
@@ -194,8 +193,7 @@ const AreaPage: React.FC<{ area: DeliveryArea; onShopClick: () => void; onNaviga
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <span className="brand-rounded text-coral font-bold text-xs uppercase tracking-[0.3em] block mb-4">Why Choose Us</span>
-            <h2 className="text-3xl sm:text-4xl font-bold serif text-[#4A3728]">The Amie's Promise</h2>
-            <div className="w-12 h-1 bg-coral rounded-full mx-auto mt-4" />
+            <h2 className="title-wave text-3xl sm:text-4xl font-bold serif text-[#4A3728]">The Amie's Promise</h2>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {USPS.map((u, i) => (
@@ -216,8 +214,7 @@ const AreaPage: React.FC<{ area: DeliveryArea; onShopClick: () => void; onNaviga
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <span className="brand-rounded text-coral font-bold text-xs uppercase tracking-[0.3em] block mb-4">Simple &amp; Easy</span>
-            <h2 className="text-3xl sm:text-4xl font-bold serif text-[#4A3728]">How to Order in {area.name}</h2>
-            <div className="w-12 h-1 bg-coral rounded-full mx-auto mt-4" />
+            <h2 className="title-wave text-3xl sm:text-4xl font-bold serif text-[#4A3728]">How to Order in {area.name}</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             {STEPS.map((s, i) => (
@@ -237,8 +234,7 @@ const AreaPage: React.FC<{ area: DeliveryArea; onShopClick: () => void; onNaviga
       <section className="py-16 sm:py-20 px-4" style={{ background: '#FFF8EE' }}>
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold serif text-[#4A3728]">FAQs — {area.name} Delivery</h2>
-            <div className="w-12 h-1 bg-coral rounded-full mx-auto mt-4" />
+            <h2 className="title-wave text-3xl font-bold serif text-[#4A3728]">FAQs — {area.name} Delivery</h2>
           </div>
           <div className="space-y-4">
             {[

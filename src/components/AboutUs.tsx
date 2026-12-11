@@ -166,8 +166,7 @@ const AboutUs: React.FC<AboutUsProps> = ({ onNavigate }) => {
       <section className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-28">
         <div className="text-center mb-12 sm:mb-20">
           <span className="brand-rounded text-coral font-black text-[10px] sm:text-xs uppercase tracking-[0.35em]">Our Journey</span>
-          <h2 className="serif font-bold text-[#4A3728] text-3xl sm:text-5xl mt-3">How a kitchen became a name</h2>
-          <Ornament />
+          <h2 className="title-wave serif font-bold text-[#4A3728] text-3xl sm:text-5xl mt-3">How a kitchen became a name</h2>
         </div>
 
         <div className="relative">
@@ -198,7 +197,7 @@ const AboutUs: React.FC<AboutUsProps> = ({ onNavigate }) => {
         <div className="relative max-w-6xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <span className="brand-rounded text-coral font-black text-[10px] sm:text-xs uppercase tracking-[0.35em]">The Amie's Difference</span>
-            <h2 className="serif font-bold text-[#4A3728] text-3xl sm:text-5xl mt-3">Why families choose <span className="brand-script text-coral whitespace-nowrap">Amie's Homemade</span></h2>
+            <h2 className="title-wave serif font-bold text-[#4A3728] text-3xl sm:text-5xl mt-3">Why families choose <span className="brand-script text-coral whitespace-nowrap">Amie's Homemade</span></h2>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7">
             {VALUES.map((v, i) => (

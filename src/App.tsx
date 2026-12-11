@@ -1374,11 +1374,8 @@ const App: React.FC = () => {
           <section className="py-16 sm:py-24 px-4 bg-white">
             <div className="max-w-7xl mx-auto">
               <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
-                <h2 className="text-[#2F1C1A] text-4xl sm:text-6xl leading-none">Crowd Favourites</h2>
-                <svg className="mt-4 ml-24 sm:ml-40" width="150" height="14" viewBox="0 0 150 14" fill="none" aria-hidden="true">
-                  <path d="M4 9C20 3 34 3 54 8s40 5 60-1c12-3 22-3 32 0" stroke="#F14E4E" strokeWidth="5" strokeLinecap="round" />
-                </svg>
-                <button
+                <h2 className="title-wave text-[#2F1C1A] text-4xl sm:text-6xl leading-none">Crowd Favourites</h2>
+                                <button
                   onClick={() => navigate('shop')}
                   className="mt-5 flex items-center gap-2 text-coral font-bold brand-rounded uppercase tracking-[0.2em] text-xs hover:gap-4 transition-all duration-300 group whitespace-nowrap"
                 >
@@ -1466,7 +1463,7 @@ const App: React.FC = () => {
 
               {/* Story */}
               <div className="text-center lg:text-left order-2">
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold serif text-[#4A3728] leading-[0.98] mb-6">
+                <h2 className="title-wave title-wave-left-lg text-4xl sm:text-5xl lg:text-6xl font-bold serif text-[#4A3728] leading-[0.98] mb-6">
                   The Heart Behind<br /> <span className="brand-script text-coral text-5xl sm:text-7xl lg:text-8xl">Amie's Homemade</span>
                 </h2>
                 <p className="text-[#4A3728]/70 text-sm sm:text-lg font-medium leading-relaxed max-w-lg mx-auto lg:mx-0 mb-6">

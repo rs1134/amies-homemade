@@ -454,7 +454,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onAddToCart, onB
         {/* ── You may also like ── */}
         {related.length > 0 && (
           <section className="mt-16 sm:mt-24">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4A3728] serif mb-8">You May Also Like</h2>
+            <h2 className="title-wave text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4A3728] serif mb-8">You May Also Like</h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {related.slice(0, 4).map(p => {
                 const cartIndex = cart.findIndex(ci => ci.id === p.id && ci.selectedWeight === p.weight && !ci.selectedSubOption);
