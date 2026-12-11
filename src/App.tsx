@@ -1171,7 +1171,7 @@ const App: React.FC = () => {
                     product={product}
                     href={`/${product.category === Category.GIFTING ? 'gifting' : 'shop'}/${slugify(product.name)}`}
                     onOpen={openProduct}
-                    onAddToCart={(p, w) => addToCart(p, w, undefined, false)}
+                    onAddToCart={(p, w) => addToCart(p, w, undefined, true)}
                   />
                 );
               }
@@ -1406,7 +1406,7 @@ const App: React.FC = () => {
                       badge={badge}
                       href={`/${product.category === Category.GIFTING ? 'gifting' : 'shop'}/${slugify(product.name)}`}
                       onOpen={openProduct}
-                      onAddToCart={(p, w) => addToCart(p, w, undefined, false)}
+                      onAddToCart={(p, w) => addToCart(p, w, undefined, true)}
                     />
                   );
                 })}
