@@ -82,15 +82,20 @@ export default function BannerCarousel({ onAction }: Props) {
             className="w-full shrink-0 snap-center flex justify-center cursor-pointer"
             aria-label={`${b.alt} (${i + 1} of ${count})`}
           >
-            <img
-              src={ik(b.src, 1000)}
-              alt={b.alt}
-              width={1024}
-              height={1064}
-              className="w-full h-auto md:w-auto md:max-h-[calc(100vh-130px)]"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchPriority={i === 0 ? 'high' : undefined}
-            />
+            <div className="relative w-full md:w-auto flex flex-col items-center pb-5">
+              <img
+                src={ik(b.src, 1000)}
+                alt={b.alt}
+                width={1024}
+                height={1064}
+                className="w-full h-auto md:w-auto md:max-h-[calc(100vh-130px)]"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchPriority={i === 0 ? 'high' : undefined}
+              />
+              <span className="brand-rounded relative -mt-7 bg-[#F14E4E] text-white text-lg sm:text-xl font-bold uppercase tracking-wide px-10 sm:px-14 py-3 sm:py-3.5 rounded-xl border-2 border-[#8F1D1D] shadow-[3px_3px_0_#8F1D1D] whitespace-nowrap">
+                Shop Now
+              </span>
+            </div>
           </button>
         ))}
       </div>
