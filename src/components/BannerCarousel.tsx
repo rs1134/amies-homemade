@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface Banner {
@@ -34,6 +34,13 @@ const BANNERS: Banner[] = [
     height: 1024,
     action: 'mukhwas',
   },
+  {
+    src: '/banners/banner-05.webp',
+    alt: "Pick one according to your mood — a young woman surrounded by six Amie's Homemade mukhwas jars.",
+    width: 941,
+    height: 1672,
+    action: 'mukhwas',
+  },
 ];
 
 const AUTOPLAY_MS = 5000;
@@ -50,6 +57,8 @@ export default function BannerCarousel({ onAction }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const pausedRef = useRef(false);
+  const slideRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [trackH, setTrackH] = useState<number | undefined>(undefined);
   const count = BANNERS.length;
 
   const goTo = useCallback((i: number) => {
@@ -65,6 +74,17 @@ export default function BannerCarousel({ onAction }: Props) {
     if (!el || !el.clientWidth) return;
     setActive(Math.round(el.scrollLeft / el.clientWidth));
   };
+
+  // Banners have different aspect ratios: size the track to the slide on screen so there's no blank gap under shorter ones.
+  const measure = useCallback(() => {
+    const el = slideRefs.current[active];
+    if (el) setTrackH(el.offsetHeight);
+  }, [active]);
+  useLayoutEffect(measure, [measure]);
+  useEffect(() => {
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [measure]);
 
   useEffect(() => {
     if (count < 2) return;
@@ -92,10 +112,11 @@ export default function BannerCarousel({ onAction }: Props) {
       onTouchEnd={() => setTimeout(resume, 4000)}
     >
       <h1 className="sr-only">Amie's Homemade — India's First Clean-Label Mukhwas Brand</h1>
-      <div ref={trackRef} onScroll={onScroll} className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide">
+      <div ref={trackRef} onScroll={onScroll} style={{ height: trackH }} className="flex items-start overflow-x-auto overflow-y-hidden snap-x snap-mandatory scrollbar-hide transition-[height] duration-300">
         {BANNERS.map((b, i) => (
           <button
             key={b.src}
+            ref={(el) => { slideRefs.current[i] = el; }}
             onClick={() => onAction(b.action)}
             className="w-full shrink-0 snap-center flex justify-center cursor-pointer"
             aria-label={`${b.alt} (${i + 1} of ${count})`}
@@ -115,6 +136,7 @@ export default function BannerCarousel({ onAction }: Props) {
                   width={b.width}
                   height={b.height}
                   className="relative w-full h-auto md:w-auto md:max-h-[min(76vh,700px)]"
+                  onLoad={measure}
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : undefined}
                 />
