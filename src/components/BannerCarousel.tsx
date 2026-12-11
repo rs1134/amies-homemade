@@ -34,13 +34,6 @@ const BANNERS: Banner[] = [
     height: 1024,
     action: 'mukhwas',
   },
-  {
-    src: '/banners/banner-02.webp',
-    alt: "Hands holding Amie's Homemade mukhwas jars — Kharek Coconut Almond, Cranberry Mix and Tender Coconut Vanilla Chips.",
-    width: 1024,
-    height: 1024,
-    action: 'mukhwas',
-  },
 ];
 
 const AUTOPLAY_MS = 5000;
