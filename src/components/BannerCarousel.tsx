@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 interface Banner {
   src: string;
   alt: string;
+  width: number;
+  height: number;
   /** Where a tap on the banner goes. */
   action: 'shop' | 'mukhwas' | 'about' | 'gifting';
 }
@@ -14,7 +16,16 @@ const BANNERS: Banner[] = [
   {
     src: '/banners/banner-01.webp', // cropped: no logo strip, no CTA footer
     alt: "Amie's Homemade — India's first clean-label mukhwas brand. No artificial colours, no preservatives, no artificial flavours. Discover the collection.",
+    width: 1024,
+    height: 1064,
     action: 'shop',
+  },
+  {
+    src: '/banners/banner-02.webp',
+    alt: "Hands holding Amie's Homemade mukhwas jars — Kharek Coconut Almond, Cranberry Mix and Tender Coconut Vanilla Chips.",
+    width: 1024,
+    height: 1024,
+    action: 'mukhwas',
   },
 ];
 
@@ -82,12 +93,12 @@ export default function BannerCarousel({ onAction }: Props) {
             className="w-full shrink-0 snap-center flex justify-center cursor-pointer"
             aria-label={`${b.alt} (${i + 1} of ${count})`}
           >
-            <div className="relative w-full md:w-auto flex flex-col items-center pb-5">
+            <div className="relative w-full md:w-auto flex flex-col items-center pb-9">
               <img
                 src={ik(b.src, 1000)}
                 alt={b.alt}
-                width={1024}
-                height={1064}
+                width={b.width}
+                height={b.height}
                 className="w-full h-auto md:w-auto md:max-h-[calc(100vh-130px)]"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 fetchPriority={i === 0 ? 'high' : undefined}
