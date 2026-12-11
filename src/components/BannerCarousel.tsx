@@ -9,10 +9,10 @@ interface Banner {
 }
 
 const IK = 'https://ik.imagekit.io/amieshomemade';
-// Add new creatives here (up to ~8). Portrait 2:3 works best on phones.
+// Add new creatives here (up to ~8). Self-hosted ones live in /public/banners.
 const BANNERS: Banner[] = [
   {
-    src: `${IK}/Amie_s%20Homemade%20Clean-Label%20Mukhwas%20Collection%20(1).png`,
+    src: '/banners/banner-01.webp', // cropped: no logo strip, no CTA footer
     alt: "Amie's Homemade — India's first clean-label mukhwas brand. No artificial colours, no preservatives, no artificial flavours. Discover the collection.",
     action: 'shop',
   },
@@ -20,7 +20,7 @@ const BANNERS: Banner[] = [
 
 const AUTOPLAY_MS = 5000;
 
-const ik = (url: string, w: number) => `${url}?tr=w-${w},q-80,f-auto`;
+const ik = (url: string, w: number) => (url.includes('ik.imagekit.io') ? `${url}?tr=w-${w},q-80,f-auto` : url);
 
 interface Props {
   onAction: (action: Banner['action']) => void;
@@ -86,7 +86,7 @@ export default function BannerCarousel({ onAction }: Props) {
               src={ik(b.src, 1000)}
               alt={b.alt}
               width={1024}
-              height={1536}
+              height={1064}
               className="w-full h-auto md:w-auto md:max-h-[calc(100vh-130px)]"
               loading={i === 0 ? 'eager' : 'lazy'}
               fetchPriority={i === 0 ? 'high' : undefined}
