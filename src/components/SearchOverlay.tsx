@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Search, X, ArrowRight, Tag } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
 import { Product, Category } from '../types.ts';
 import { PRODUCTS, isProductVisible, isCategoryVisible, categoryLabel } from '../constants.ts';
 
@@ -7,6 +7,8 @@ interface SearchOverlayProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectProduct: (product: Product) => void;
+  /** Tapping a "Recommended for you" tile (a shop category, or 'All'). */
+  onBrowseCategory?: (cat: Category | 'All') => void;
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -17,7 +19,10 @@ const CATEGORY_COLORS: Record<string, string> = {
   [Category.GIFTING]:  'bg-purple-100 text-purple-700',
 };
 
-const POPULAR_QUERIES = ['Amla Ginger', 'Granola', 'Chatpati Mango', 'Chai Masala', 'Hampers', 'Cranberry Mix'];
+const POPULAR_QUERIES = ['Amla Ginger', 'Chatpati Mango', 'Cranberry Mix', 'Mukhwas Trio', 'Hampers'];
+
+const imgOf = (id: string) => PRODUCTS.find(p => p.id === id)?.image ?? '';
+const ikImg = (url: string, w: number) => (url.includes('ik.imagekit.io') ? `${url.split('?')[0]}?tr=w-${w},q-80,f-auto` : url);
 
 function searchProducts(query: string): Product[] {
   if (!query.trim()) return [];
@@ -68,7 +73,7 @@ function getDisplayPrice(p: Product): string {
   return `₹${p.price}`;
 }
 
-const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose, onSelectProduct }) => {
+const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose, onSelectProduct, onBrowseCategory }) => {
   const [query, setQuery]           = useState('');
   const [results, setResults]       = useState<Product[]>([]);
   const [highlighted, setHighlighted] = useState(-1);
@@ -131,77 +136,74 @@ const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose, onSelect
   const showPopular = query.trim() === '';
 
   return (
-    <div
-      className="fixed inset-0 z-[200] flex items-start justify-center pt-[12vh] px-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-    >
+    <div className="fixed inset-0 z-[200]" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       {/* Backdrop — click outside to close */}
-      <div className="absolute inset-0 bg-[#2A1A0E]/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-[#2A1A0E]/60" onClick={onClose} />
 
-      {/* Panel */}
-      <div className="relative w-full max-w-2xl bg-[#FFF8EE] rounded-2xl shadow-2xl overflow-hidden animate-search-in">
+      {/* Panel: drops from the top edge like Eat Better's search */}
+      <div className="relative w-full max-w-3xl mx-auto bg-[#FFF1E3] rounded-b-3xl shadow-2xl overflow-hidden animate-search-in">
 
         {/* ── Search Input Row ── */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-[#F04E4E]/10">
-          <Search size={20} className="text-[#F04E4E] shrink-0" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Search products, ingredients, categories…"
-            className="flex-1 bg-transparent text-[#4A3728] text-[17px] font-medium placeholder-[#4A3728]/35 outline-none brand-rounded"
-          />
-          {query && (
-            <button onClick={() => setQuery('')} className="p-1 rounded-full hover:bg-[#F04E4E]/10 transition-colors">
-              <X size={16} className="text-[#4A3728]/60" />
+        <div className="bg-[#FDE3D0] px-4 sm:px-6 py-5">
+          <div className="flex items-center gap-3 bg-white rounded-2xl px-5 py-3.5 shadow-sm">
+            <input
+              ref={inputRef}
+              type="text"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Search for..."
+              className="flex-1 min-w-0 bg-transparent text-[#2F1C1A] text-xl font-medium placeholder-[#2F1C1A]/45 outline-none"
+            />
+            {query && (
+              <button onClick={() => setQuery('')} className="text-sm font-semibold text-[#2F1C1A]/50 hover:text-[#F14E4E]">Clear</button>
+            )}
+            <button onClick={onClose} aria-label="Close search" className="p-1 text-[#2F1C1A] hover:text-[#F14E4E] transition-colors">
+              <X size={26} />
             </button>
-          )}
-          <button
-            onClick={onClose}
-            aria-label="Close search"
-            className="ml-1 p-1.5 sm:px-2.5 sm:py-1 text-[11px] font-bold text-[#4A3728]/50 border border-[#4A3728]/20 rounded-md hover:bg-[#4A3728]/5 transition-colors tracking-wide"
-          >
-            {/* "ESC" only means something with a physical keyboard — on mobile,
-                where this button is the only way to close the overlay, show
-                an X instead so it reads as tappable. */}
-            <X size={16} className="sm:hidden" />
-            <span className="hidden sm:inline">ESC</span>
-          </button>
+          </div>
         </div>
 
         {/* ── Results / Popular ── */}
-        <div ref={listRef} className="max-h-[55vh] overflow-y-auto overscroll-contain">
+        <div ref={listRef} className="max-h-[calc(100vh-110px)] overflow-y-auto overscroll-contain">
 
-          {/* Popular searches (empty state) */}
+          {/* Popular searches + recommended tiles (empty state) */}
           {showPopular && (
-            <div className="px-5 pt-5 pb-6">
-              <p className="text-[11px] font-bold tracking-widest text-[#4A3728]/40 mb-3 uppercase">Popular Searches</p>
-              <div className="flex flex-wrap gap-2">
+            <div className="px-4 sm:px-6 pt-6 pb-8">
+              <h3 className="keep-case brand-rounded text-2xl font-medium text-[#2F1C1A] mb-4">Popular Searches</h3>
+              <div className="flex flex-wrap gap-3">
                 {POPULAR_QUERIES.map(q => (
                   <button
                     key={q}
                     onClick={() => handlePopular(q)}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white border border-[#F04E4E]/20 rounded-full text-sm font-medium text-[#4A3728] hover:border-[#F04E4E] hover:text-[#F04E4E] transition-all"
+                    className="px-4 py-3 bg-white rounded-2xl text-sm sm:text-base font-medium uppercase text-[#2F1C1A] hover:text-[#F14E4E] shadow-sm transition-colors"
                   >
-                    <Tag size={11} className="text-[#F04E4E]" />
                     {q}
                   </button>
                 ))}
               </div>
 
-              {/* Browse by category */}
-              <p className="text-[11px] font-bold tracking-widest text-[#4A3728]/40 mt-6 mb-3 uppercase">Browse by Category</p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {Object.values(Category).filter(isCategoryVisible).map(cat => (
+              <hr className="my-6 border-[#2F1C1A]/10" />
+
+              <h3 className="keep-case brand-rounded text-2xl font-medium text-[#2F1C1A] mb-4">Recommended for you</h3>
+              <div className="flex gap-4 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+                {([
+                  { key: 'All', label: 'Shop All', image: imgOf('m14') },
+                  { key: Category.MUKHWAS, label: 'Mukhwas', image: imgOf('m1') },
+                  { key: Category.WELLNESS, label: 'Health & Wellness', image: imgOf('hw1') },
+                  { key: Category.GIFTING, label: 'Gift Hampers', image: imgOf('g4') },
+                ] as Array<{ key: Category | 'All'; label: string; image: string }>)
+                  .filter(t => t.key === 'All' || isCategoryVisible(t.key as Category))
+                  .map(t => (
                   <button
-                    key={cat}
-                    onClick={() => handlePopular(cat)}
-                    className="flex items-center gap-2 px-3 py-2.5 bg-white border border-[#4A3728]/10 rounded-xl text-sm font-semibold text-[#4A3728] hover:border-[#F04E4E] hover:text-[#F04E4E] transition-all text-left"
+                    key={t.key}
+                    onClick={() => { onBrowseCategory?.(t.key); onClose(); }}
+                    className="shrink-0 w-[132px] sm:w-[150px] text-center"
                   >
-                    <span className={`w-2 h-2 rounded-full ${CATEGORY_COLORS[cat]?.split(' ')[0] || 'bg-gray-200'}`} />
-                    {cat}
+                    <span className="block aspect-square rounded-3xl overflow-hidden bg-white">
+                      <img src={ikImg(t.image, 400)} alt={t.label} className="w-full h-full object-cover" loading="lazy" />
+                    </span>
+                    <span className="block mt-3 text-base font-semibold uppercase text-[#2F1C1A] leading-tight">{t.label}</span>
                   </button>
                 ))}
               </div>

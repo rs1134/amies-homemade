@@ -1532,6 +1532,10 @@ const App: React.FC = () => {
           setIsSearchOpen(false);
           openProduct(product);
         }}
+        onBrowseCategory={(cat) => {
+          if (cat === 'All') navigate('shop');
+          else navigateToCategory(cat);
+        }}
       />
       
       <main className="relative z-10">
