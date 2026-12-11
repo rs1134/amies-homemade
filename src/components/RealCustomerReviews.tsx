@@ -89,8 +89,10 @@ export default function RealCustomerReviews() {
                   <img
                     src={r.image}
                     alt={r.alt || `Message from a customer${r.name ? `, ${r.name}` : ''}`}
-                    loading="lazy"
-                    className="w-full max-h-[480px] object-contain rounded-[1.75rem] border-[3px] border-[#4A3728] bg-white shadow-lg"
+                    width={r.width}
+                    height={r.height}
+                    decoding="async"
+                    className="w-full h-auto rounded-[1.75rem] border-[3px] border-[#4A3728] bg-white shadow-lg"
                   />
                 </button>
               </figure>
