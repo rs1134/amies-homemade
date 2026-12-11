@@ -1587,6 +1587,9 @@ const App: React.FC = () => {
             </div>
           </section>
 
+          {/* Real customer message screenshots (or the Google fallback) sit before the video gallery and replace the Google testimonials once any are added to src/realReviews.ts */}
+          {REAL_REVIEWS.length > 0 ? <RealCustomerReviews /> : <Reviews />}
+
           <VideoGallery />
 
           {/* ── Meet the Maker — founder trust section ──────────────────────── */}
@@ -1660,8 +1663,6 @@ const App: React.FC = () => {
             </div>
           </section>
 
-          {/* Real customer message screenshots replace the Google testimonials once any are added to src/realReviews.ts */}
-          {REAL_REVIEWS.length > 0 ? <RealCustomerReviews /> : <Reviews />}
         </>
       );
     }
