@@ -1376,7 +1376,7 @@ const App: React.FC = () => {
               <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
                 <h2 className="text-[#2F1C1A] text-4xl sm:text-6xl leading-none">Crowd Favourites</h2>
                 <svg className="mt-4 ml-24 sm:ml-40" width="150" height="14" viewBox="0 0 150 14" fill="none" aria-hidden="true">
-                  <path d="M4 9C20 3 34 3 54 8s40 5 60-1c12-3 22-3 32 0" stroke="#F2722E" strokeWidth="5" strokeLinecap="round" />
+                  <path d="M4 9C20 3 34 3 54 8s40 5 60-1c12-3 22-3 32 0" stroke="#F14E4E" strokeWidth="5" strokeLinecap="round" />
                 </svg>
                 <button
                   onClick={() => navigate('shop')}
