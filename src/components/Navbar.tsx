@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { ShoppingCart, Menu, X, Gift, Search, ChevronRight } from 'lucide-react';
 import { CartItem } from '../types.ts';
 import Logo from './Logo.tsx';
@@ -80,7 +81,8 @@ const Navbar: React.FC<NavbarProps> = ({ cartCount, onCartClick, onNavigate, onG
       </div>
 
       {/* Mobile menu: full-screen drawer with a banner, big links and a WhatsApp button */}
-      {isOpen && (
+      {/* Rendered into <body>: the nav has a CSS transform, which would otherwise trap this fixed full-screen drawer inside the 64px bar. */}
+      {isOpen && createPortal(
         <div className="md:hidden fixed inset-0 z-[70] bg-[#FFF1E3] flex flex-col overflow-y-auto" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="flex items-center justify-between px-4 h-20 shrink-0">
             <button onClick={() => { onNavigate('home'); setIsOpen(false); }} aria-label="Amie's Homemade home">
@@ -156,7 +158,8 @@ const Navbar: React.FC<NavbarProps> = ({ cartCount, onCartClick, onNavigate, onG
               Chat on WhatsApp
             </a>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </nav>
   );
