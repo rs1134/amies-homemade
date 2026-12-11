@@ -2,6 +2,7 @@ import { useRef, useState, type MouseEvent } from 'react';
 import { Check, ChevronDown, Star } from 'lucide-react';
 import { Product } from '../types.ts';
 import { BESTSELLER_IDS, BEST_VALUE_IDS } from './ProductCard.tsx';
+import { PRODUCT_TAGLINES } from '../taglines.ts';
 
 const ikImg = (url: string, w: number) => {
   if (!url.includes('ik.imagekit.io')) return url;
@@ -36,6 +37,7 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
   const mrp = weight === product.weight && product.mrp ? product.mrp : Math.ceil(price / 0.9 / 5) * 5;
   const offPct = Math.round((1 - price / mrp) * 100);
   const needsOptions = !!product.subOptions;
+  const tagline = PRODUCT_TAGLINES[product.id];
   const isOOS = !!product.outOfStock;
   const label = badge ?? (BEST_VALUE_IDS.has(product.id) ? 'Best Trial Pack' : BESTSELLER_IDS.has(product.id) ? 'Bestseller' : product.isNew ? 'New' : '');
   const open = (e: MouseEvent) => { e.preventDefault(); onOpen(product); };
@@ -95,9 +97,13 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
             </span>
           )}
           <h3 className="serif font-bold uppercase text-[#4A3728] text-sm sm:text-lg leading-snug">{product.name}</h3>
-          <p className="hidden sm:block sm:line-clamp-2 mt-1 text-[13px] text-[#4A3728]/65 leading-snug">
-            {product.description}
-          </p>
+          {tagline ? (
+            <p className="mt-1 text-[13px] sm:text-sm font-medium text-[#4A3728]/70 leading-snug">{tagline}</p>
+          ) : (
+            <p className="hidden sm:block sm:line-clamp-2 mt-1 text-[13px] text-[#4A3728]/65 leading-snug">
+              {product.description}
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2.5">
             <span className="text-lg sm:text-xl font-extrabold text-[#4A3728]">₹{price}</span>
             <span className="text-sm text-[#4A3728]/40 line-through">₹{mrp}</span>
