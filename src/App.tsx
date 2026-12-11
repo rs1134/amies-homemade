@@ -1373,17 +1373,14 @@ const App: React.FC = () => {
           {/* ── Featured Products ───────────────────────────────────────────── */}
           <section className="py-16 sm:py-24 px-4 bg-white">
             <div className="max-w-7xl mx-auto">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-10 sm:mb-16 gap-4">
-                <div>
-                  <span className="brand-rounded text-coral font-bold text-xs uppercase tracking-[0.3em] mb-4 block">Customer Favourites</span>
-                  <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold serif text-[#4A3728] leading-[0.95]">
-                    Our <span className="brand-script text-coral text-5xl sm:text-7xl lg:text-8xl">Bestsellers</span>
-                  </h2>
-                  <div className="w-16 h-1 bg-coral rounded-full mt-6"></div>
-                </div>
+              <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
+                <h2 className="text-[#2F1C1A] text-4xl sm:text-6xl leading-none">Crowd Favourites</h2>
+                <svg className="mt-4 ml-24 sm:ml-40" width="150" height="14" viewBox="0 0 150 14" fill="none" aria-hidden="true">
+                  <path d="M4 9C20 3 34 3 54 8s40 5 60-1c12-3 22-3 32 0" stroke="#F2722E" strokeWidth="5" strokeLinecap="round" />
+                </svg>
                 <button
                   onClick={() => navigate('shop')}
-                  className="flex items-center gap-2 text-coral font-bold brand-rounded uppercase tracking-[0.2em] text-xs hover:gap-4 transition-all duration-300 group whitespace-nowrap"
+                  className="mt-5 flex items-center gap-2 text-coral font-bold brand-rounded uppercase tracking-[0.2em] text-xs hover:gap-4 transition-all duration-300 group whitespace-nowrap"
                 >
                   Shop All Products <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                 </button>
