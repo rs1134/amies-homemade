@@ -10,7 +10,7 @@ const ikImg = (url: string, w: number) => {
 
 // Mukhwas whose own product copy says "zero added sugar" — they get the brown
 // "No Added Sugar" pill. Add an id here only once the claim is confirmed.
-const NO_ADDED_SUGAR_IDS = new Set(['sf3', 'm12', 'm13']);
+const NO_ADDED_SUGAR_IDS = new Set(['sf3', 'm12', 'm13', 'm10']);
 
 interface ProductTileProps {
   product: Product;
