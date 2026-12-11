@@ -98,7 +98,7 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
           )}
           <h3 className="serif font-bold uppercase text-[#4A3728] text-sm sm:text-lg leading-snug">{product.name}</h3>
           {tagline ? (
-            <p className="mt-1 text-[13px] sm:text-sm font-medium text-[#4A3728]/70 leading-snug">{tagline}</p>
+            <p className="mt-1.5 text-[12px] sm:text-sm text-[#4A3728]/70 leading-snug line-clamp-5 sm:line-clamp-3">{tagline}</p>
           ) : (
             <p className="hidden sm:block sm:line-clamp-2 mt-1 text-[13px] text-[#4A3728]/65 leading-snug">
               {product.description}
