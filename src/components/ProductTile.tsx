@@ -8,6 +8,10 @@ const ikImg = (url: string, w: number) => {
   return `${url.split('?')[0]}?tr=w-${w},q-80,f-auto`;
 };
 
+// Mukhwas whose own product copy says "zero added sugar" — they get the brown
+// "No Added Sugar" pill. Add an id here only once the claim is confirmed.
+const NO_ADDED_SUGAR_IDS = new Set(['sf3', 'm12', 'm13']);
+
 interface ProductTileProps {
   product: Product;
   href: string;
@@ -85,6 +89,11 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
         </div>
 
         <div className="px-3 sm:px-5 pt-4">
+          {NO_ADDED_SUGAR_IDS.has(product.id) && (
+            <span className="inline-block bg-[#4A3728] text-white text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-md mb-2.5">
+              No Added Sugar
+            </span>
+          )}
           <h3 className="serif font-bold uppercase text-[#4A3728] text-sm sm:text-lg leading-snug">{product.name}</h3>
           <p className="hidden sm:block sm:line-clamp-2 mt-1 text-[13px] text-[#4A3728]/65 leading-snug">
             {product.description}
