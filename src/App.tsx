@@ -1033,6 +1033,17 @@ const App: React.FC = () => {
     setCart(prev => prev.filter((_, i) => i !== index));
   };
 
+  // Cart wiring shared by every ProductTile: quantity of a given pack size already in the bag, plus − / remove.
+  const tileCartProps = (product: Product) => {
+    const idxFor = (w: string) => cart.findIndex(item => item.id === product.id && item.selectedWeight === w && !item.selectedSubOption);
+    return {
+      cartQuantityFor: (w: string) => { const i = idxFor(w); return i >= 0 ? cart[i].quantity : 0; },
+      onDecrement: (w: string) => { const i = idxFor(w); if (i >= 0) updateQuantity(i, -1); },
+      onRemove: (w: string) => { const i = idxFor(w); if (i >= 0) removeFromCart(i); },
+    };
+  };
+
+
   const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -1172,6 +1183,7 @@ const App: React.FC = () => {
                     href={`/${product.category === Category.GIFTING ? 'gifting' : 'shop'}/${slugify(product.name)}`}
                     onOpen={openProduct}
                     onAddToCart={(p, w) => addToCart(p, w, undefined, false)}
+                    {...tileCartProps(product)}
                   />
                 );
               }
@@ -1407,6 +1419,7 @@ const App: React.FC = () => {
                       href={`/${product.category === Category.GIFTING ? 'gifting' : 'shop'}/${slugify(product.name)}`}
                       onOpen={openProduct}
                       onAddToCart={(p, w) => addToCart(p, w, undefined, false)}
+                    {...tileCartProps(product)}
                     />
                   );
                 })}

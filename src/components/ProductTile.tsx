@@ -1,5 +1,5 @@
 import { useRef, useState, type MouseEvent } from 'react';
-import { Check, ChevronDown, Star } from 'lucide-react';
+import { Check, ChevronDown, Minus, Plus, Star } from 'lucide-react';
 import { Product } from '../types.ts';
 import { BESTSELLER_IDS, BEST_VALUE_IDS } from './ProductCard.tsx';
 import { PRODUCT_TAGLINES } from '../taglines.ts';
@@ -21,12 +21,17 @@ interface ProductTileProps {
   onOpen: (product: Product) => void;
   /** Called with the chosen pack size (undefined = the product's default). */
   onAddToCart: (product: Product, weight?: string) => void;
+  /** How many of this pack size are already in the bag; > 0 swaps the button for a − qty + stepper. */
+  cartQuantityFor?: (weight: string) => number;
+  onDecrement?: (weight: string) => void;
+  /** Called instead of onDecrement when the quantity is 1. */
+  onRemove?: (weight: string) => void;
 }
 
 // Card used on the home-page bestsellers and the shop grid: photo with badge +
 // rating, name, one-line description, price / MRP / % off, pack-size dropdown
 // (only when the product has more than one size) and Add to Cart.
-export default function ProductTile({ product, href, badge, onOpen, onAddToCart }: ProductTileProps) {
+export default function ProductTile({ product, href, badge, onOpen, onAddToCart, cartQuantityFor, onDecrement, onRemove }: ProductTileProps) {
   const [justAdded, setJustAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const weights = product.weights && product.weights.length > 1 ? product.weights : null;
@@ -50,6 +55,7 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setJustAdded(false), 900);
   };
+  const qty = !isOOS && !needsOptions ? (cartQuantityFor?.(weight) ?? 0) : 0;
 
   return (
     <div className="group flex flex-col bg-white rounded-[1.75rem] overflow-hidden border border-[#4A3728]/10 shadow-sm hover:shadow-xl transition-shadow duration-300">
@@ -128,6 +134,30 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
             <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#4A3728]/60" />
           </div>
         )}
+        {qty > 0 ? (
+          <div className="flex items-center rounded-lg bg-green-600 text-white p-1 shadow-sm" role="group" aria-label={`Quantity of ${product.name} in your bag`}>
+            <button
+              type="button"
+              aria-label="Remove one"
+              onClick={() => (qty === 1 ? onRemove?.(weight) : onDecrement?.(weight))}
+              className="p-2.5 rounded-md hover:bg-white/15 active:scale-95 transition"
+            >
+              <Minus size={18} />
+            </button>
+            <span className="flex-1 text-center text-base font-extrabold inline-flex items-center justify-center gap-1.5">
+              {justAdded && <Check size={16} />}
+              {qty}
+            </span>
+            <button
+              type="button"
+              aria-label="Add one more"
+              onClick={add}
+              className="p-2.5 rounded-md hover:bg-white/15 active:scale-95 transition"
+            >
+              <Plus size={18} />
+            </button>
+          </div>
+        ) : (
         <button
           type="button"
           onClick={add}
@@ -136,6 +166,7 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
         >
           {isOOS ? 'Out of stock' : justAdded ? <span className="inline-flex items-center gap-1.5"><Check size={16} /> Added</span> : needsOptions ? 'Choose Options' : 'Add to Cart'}
         </button>
+        )}
       </div>
     </div>
   );
