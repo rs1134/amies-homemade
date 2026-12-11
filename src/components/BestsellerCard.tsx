@@ -10,17 +10,15 @@ const ikImg = (url: string, w: number) => {
 interface BestsellerCardProps {
   product: Product;
   href: string;
-  /** Short factual line shown in the dark pill above the name, e.g. "Amla · Ginger · Beet". */
-  tag?: string;
   /** Top-left badge text (default "Bestseller"). */
   badge?: string;
   onOpen: (product: Product) => void;
   onAddToCart: (product: Product) => void;
 }
 
-// Home-page bestseller card: photo with badge + rating, ingredient pill, name,
-// one-line description, price / MRP / % off, pack size and Add to Cart.
-export default function BestsellerCard({ product, href, tag, badge = 'Bestseller', onOpen, onAddToCart }: BestsellerCardProps) {
+// Home-page bestseller card: photo with badge + rating, name,
+// one-line description, price / MRP / % off and Add to Cart.
+export default function BestsellerCard({ product, href, badge = 'Bestseller', onOpen, onAddToCart }: BestsellerCardProps) {
   const [justAdded, setJustAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -66,11 +64,6 @@ export default function BestsellerCard({ product, href, tag, badge = 'Bestseller
         </div>
 
         <div className="px-3 sm:px-5 pt-4">
-          {tag && (
-            <span className="inline-block bg-[#4A3728] text-white text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-md mb-2.5">
-              {tag}
-            </span>
-          )}
           <h3 className="serif font-bold uppercase text-[#4A3728] text-sm sm:text-lg leading-snug">{product.name}</h3>
           <p
             className="hidden sm:block mt-1 text-[13px] text-[#4A3728]/65 leading-snug"
@@ -89,9 +82,6 @@ export default function BestsellerCard({ product, href, tag, badge = 'Bestseller
       </a>
 
       <div className="px-3 sm:px-5 pb-4 sm:pb-5 pt-3 mt-auto">
-        <div className="w-full rounded-lg border-2 border-[#F5A623]/60 bg-[#FFFBF0] px-3 py-2 text-xs sm:text-sm font-bold text-[#4A3728] mb-2.5">
-          {product.weight}
-        </div>
         <button
           type="button"
           onClick={add}

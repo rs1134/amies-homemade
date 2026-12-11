@@ -1547,20 +1547,19 @@ const App: React.FC = () => {
               </div>
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {([
-                  { id: 'm14', tag: '3 Mukhwas in 1 Combo', badge: 'Best Trial Pack' },
-                  { id: 'm1', tag: 'Amla · Ginger · Black Pepper' },
-                  { id: 'sf3', tag: 'Kharek · Coconut · Almond' },
-                  { id: 'm4', tag: 'Coconut · Vanilla' },
-                  { id: 'm11', tag: 'Amla · Ginger · Beet' },
-                  { id: 'm5', tag: 'Cranberry · Black Grapes · Anardana' },
-                ] as { id: string; tag: string; badge?: string }[]).map(({ id, tag, badge }) => {
+                  { id: 'm14', badge: 'Best Trial Pack' },
+                  { id: 'm1' },
+                  { id: 'sf3' },
+                  { id: 'm4' },
+                  { id: 'm11' },
+                  { id: 'm5' },
+                ] as { id: string; badge?: string }[]).map(({ id, badge }) => {
                   const product = PRODUCTS.find(p => p.id === id);
                   if (!product || !isProductVisible(product)) return null;
                   return (
                     <BestsellerCard
                       key={product.id}
                       product={product}
-                      tag={tag}
                       badge={badge}
                       href={`/${product.category === Category.GIFTING ? 'gifting' : 'shop'}/${slugify(product.name)}`}
                       onOpen={openProduct}
