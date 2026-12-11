@@ -135,7 +135,7 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart,
           </div>
         )}
         {qty > 0 ? (
-          <div className="flex items-center rounded-lg bg-green-600 text-white p-1 shadow-sm" role="group" aria-label={`Quantity of ${product.name} in your bag`}>
+          <div className={`flex items-center rounded-lg text-white p-1 shadow-sm transition-colors duration-500 ${justAdded ? 'bg-green-600' : 'bg-[#F14E4E]'}`} role="group" aria-label={`Quantity of ${product.name} in your bag`}>
             <button
               type="button"
               aria-label="Remove one"
