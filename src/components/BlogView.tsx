@@ -77,7 +77,7 @@ const BlogView: React.FC<BlogViewProps> = ({ onSelectPost }) => {
           <div className="inline-flex items-center gap-2 px-5 py-2 bg-white/10 backdrop-blur-md rounded-full border border-white/20 text-white brand-rounded text-[10px] font-black uppercase tracking-[0.4em] mb-8 animate-in slide-in-from-top duration-700">
             <Sparkles size={12} className="text-[#D4AF37]" /> Stories from our Kitchen
           </div>
-          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold text-white serif mb-6 leading-tight drop-shadow-xl">
+          <h1 className="keep-case text-5xl sm:text-7xl lg:text-8xl font-bold text-white serif mb-6 leading-tight drop-shadow-xl">
             The <span className="text-[#D4AF37] brand-script">Journal</span>
           </h1>
           <p className="text-white/60 text-lg brand-rounded font-medium max-w-xl mx-auto leading-relaxed">

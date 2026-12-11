@@ -156,3 +156,14 @@
     animation: search-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 }
+/* Eat Better-style headings: Fredoka, uppercase, medium weight.
+   Unlayered + !important so it beats the per-heading `serif` / font-bold utilities.
+   Add `keep-case` to a heading that mixes in the script font or shows a long article title. */
+h1:not(.keep-case),
+h2:not(.keep-case),
+h3:not(.keep-case) {
+  font-family: "Fredoka", sans-serif !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+}

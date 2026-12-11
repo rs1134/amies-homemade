@@ -134,7 +134,7 @@ const BlogPostView: React.FC<BlogPostViewProps> = ({ slug, onBack, onSelectPost,
             <span className={`inline-block px-3 py-1 rounded-full text-[9px] font-black brand-rounded uppercase tracking-[0.2em] mb-4 ${post.categoryColor}`}>
               {post.category}
             </span>
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold serif text-white leading-tight drop-shadow-lg">
+            <h1 className="keep-case text-2xl sm:text-4xl lg:text-5xl font-bold serif text-white leading-tight drop-shadow-lg">
               {post.title}
             </h1>
           </div>

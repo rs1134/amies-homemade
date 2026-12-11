@@ -112,7 +112,7 @@ const Hero: React.FC<HeroProps> = ({ onShopClick, onAboutClick }) => {
               <span className="w-6 h-px bg-coral/50" /> Ami Shah's Secret Recipes <span className="w-6 h-px bg-coral/50" />
             </span>
 
-            <h1 className="text-[#4A3728] serif font-bold leading-[0.92] tracking-[-0.01em] mb-6 sm:mb-8">
+            <h1 className="keep-case text-[#4A3728] serif font-bold leading-[0.92] tracking-[-0.01em] mb-6 sm:mb-8">
               <span className="block text-3xl sm:text-5xl lg:text-6xl animate-in fade-in slide-in-from-bottom-4 duration-700" style={{ animationDelay: '80ms' }}>
                 India's First Clean-Label
               </span>
