@@ -40,6 +40,10 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
   const tagline = PRODUCT_TAGLINES[product.id];
   const isOOS = !!product.outOfStock;
   const label = badge ?? (BEST_VALUE_IDS.has(product.id) ? 'Best Trial Pack' : BESTSELLER_IDS.has(product.id) ? 'Bestseller' : product.isNew ? 'New' : '');
+  // Second photo, shown on hover (desktop). Only fetched after the first hover.
+  const isVideo = (u: string) => /\.(mp4|mov|webm)(\?|$)/i.test(u);
+  const hoverImg = product.images?.find(u => !isVideo(u) && u.split('?')[0] !== product.image.split('?')[0]);
+  const [hovered, setHovered] = useState(false);
   const open = (e: MouseEvent) => { e.preventDefault(); onOpen(product); };
 
   const add = () => {
@@ -54,7 +58,7 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
   return (
     <div className="group flex flex-col bg-white rounded-[1.75rem] overflow-hidden border border-[#4A3728]/10 shadow-sm hover:shadow-xl transition-shadow duration-300">
       <a href={href} onClick={open} className="block">
-        <div className="relative aspect-[4/5] overflow-hidden bg-[#FFF9F0]">
+        <div className="relative aspect-[4/5] overflow-hidden bg-[#FFF9F0]" onMouseEnter={() => hoverImg && setHovered(true)}>
           <img
             src={ikImg(product.image, 600)}
             srcSet={`${ikImg(product.image, 400)} 400w, ${ikImg(product.image, 700)} 700w`}
@@ -66,6 +70,17 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
             height={750}
             className={`w-full h-full object-cover transition-transform duration-500 ${isOOS ? 'opacity-70' : 'group-hover:scale-105'}`}
           />
+          {hoverImg && hovered && !isOOS && (
+            <img
+              src={ikImg(hoverImg, 600)}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              width={600}
+              height={750}
+              className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+            />
+          )}
           {label && !isOOS && (
             <span className={`absolute top-3 left-3 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-md ${label === 'Best Trial Pack' ? 'bg-[#2E9E5B] text-white' : 'bg-[#FBD15B] text-[#4A3728]'}`}>
               {label}
