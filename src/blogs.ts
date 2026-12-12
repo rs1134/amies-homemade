@@ -1027,11 +1027,20 @@ export const BLOG_POSTS: BlogPost[] = [
 // re-enable automatic scheduling).
 const PUBLISH_CUTOFF = '2026-08-22';
 
+// Posts taken down from the blog (kept in the file, never shown, prerendered or in the sitemap).
+const REMOVED_SLUGS = new Set([
+  'gujarati-namkeen-farsan-guide',            // 23 Jul
+  'ghughras-traditional-gujarati-sweet-guide', // 16 Jul
+  'gujarati-snacks-for-corporate-gifting',     // 2 Jul
+  'homemade-chakri-why-it-tastes-different',   // 17 Jun
+  'traditional-indian-ladoo-varieties-guide',  // 5 Jun
+]);
+
 // Returns only posts published on/before the frozen cutoff date
 export const getPublishedPosts = (): BlogPost[] => {
   const today = new Date().toISOString().split('T')[0];
   const cutoff = today < PUBLISH_CUTOFF ? today : PUBLISH_CUTOFF;
-  return BLOG_POSTS.filter(p => p.publishedAt <= cutoff).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return BLOG_POSTS.filter(p => p.publishedAt <= cutoff && !REMOVED_SLUGS.has(p.slug)).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 };
 
 // Only resolves PUBLISHED posts — a future/removed slug typed directly returns
