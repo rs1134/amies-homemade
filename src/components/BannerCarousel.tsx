@@ -43,7 +43,7 @@ const BANNERS: Banner[] = [
   },
 ];
 
-const AUTOPLAY_MS = 5000;
+const AUTOPLAY_MS = 3000;
 
 const ik = (url: string, w: number) => (url.includes('ik.imagekit.io') ? `${url}?tr=w-${w},q-80,f-auto` : url);
 
