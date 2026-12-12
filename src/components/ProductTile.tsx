@@ -67,7 +67,7 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
             className={`w-full h-full object-cover transition-transform duration-500 ${isOOS ? 'opacity-70' : 'group-hover:scale-105'}`}
           />
           {label && !isOOS && (
-            <span className="absolute top-3 left-3 bg-[#FBD15B] text-[#4A3728] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-md">
+            <span className={`absolute top-3 left-3 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-md ${label === 'Best Trial Pack' ? 'bg-[#2E9E5B] text-white' : 'bg-[#FBD15B] text-[#4A3728]'}`}>
               {label}
             </span>
           )}
