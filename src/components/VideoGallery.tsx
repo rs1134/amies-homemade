@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 
 interface ReelVideo {
   id: string;
@@ -53,14 +53,30 @@ interface GalleryProps {
 }
 
 const ReelCard: React.FC<{ reel: ReelVideo } & GalleryProps> = ({ reel, onShopMukhwas }) => {
-  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Calling .play() inside the click handler (a real user gesture) is what
-  // actually starts playback on the first tap, on both desktop and mobile.
-  const handlePlay = () => {
-    setPlaying(true);
-    videoRef.current?.play().catch(() => { /* ignore — browser may still need controls tap */ });
+  // Autoplay (muted, as browsers require) while the card is on screen; pause when it scrolls away.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) v.play().catch(() => { /* autoplay blocked — poster stays */ });
+        else v.pause();
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  const toggleMute = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+    if (!v.muted) v.play().catch(() => {});
   };
 
   return (
@@ -73,20 +89,16 @@ const ReelCard: React.FC<{ reel: ReelVideo } & GalleryProps> = ({ reel, onShopMu
           className="w-full h-full object-cover"
           preload="metadata"
           playsInline
-          controls={playing}
-          onEnded={() => setPlaying(false)}
+          muted
+          loop
         />
-        {!playing && (
-          <button
-            onClick={handlePlay}
-            aria-label={`Play video: ${reel.title}`}
-            className="absolute inset-0 flex items-center justify-center bg-black/10 hover:bg-black/25 transition-colors group"
-          >
-            <span className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-              <Play size={22} className="text-coral ml-0.5" fill="currentColor" />
-            </span>
-          </button>
-        )}
+        <button
+          onClick={toggleMute}
+          aria-label={muted ? 'Unmute video' : 'Mute video'}
+          className="absolute top-3 left-3 w-10 h-10 rounded-lg bg-white/95 text-[#2F1C1A] flex items-center justify-center shadow"
+        >
+          {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+        </button>
       </div>
 
       <div className="flex items-center gap-2 px-2 pt-3 pb-2">
