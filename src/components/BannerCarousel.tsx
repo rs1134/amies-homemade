@@ -34,13 +34,6 @@ const BANNERS: Banner[] = [
     height: 1024,
     action: 'mukhwas',
   },
-  {
-    src: '/banners/banner-05.webp',
-    alt: "Pick one according to your mood — a young woman surrounded by six Amie's Homemade mukhwas jars.",
-    width: 941,
-    height: 1672,
-    action: 'mukhwas',
-  },
 ];
 
 const AUTOPLAY_MS = 3000;
