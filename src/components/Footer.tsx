@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Instagram, Facebook, Phone, MapPin, Mail, X, ShieldCheck, Truck, CheckCircle, Clock, Scale } from 'lucide-react';
+import { ChevronDown, Instagram, Facebook, Phone, MapPin, Mail, X, ShieldCheck, Truck, CheckCircle, Clock, Scale } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '../constants.ts';
 import Logo from './Logo.tsx';
 
@@ -51,6 +51,27 @@ const PolicyModal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, i
   );
 };
 
+// One footer link group: tap-to-expand accordion on phones, always-open column from md up.
+const FooterGroup: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-white/20 md:border-0">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
+        className="w-full flex items-center justify-between py-4 md:py-0 md:mb-4 md:cursor-default text-left"
+      >
+        <span className="text-xl md:text-lg font-semibold md:uppercase md:tracking-wide">{title}</span>
+        <ChevronDown size={22} className={`md:hidden transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      <ul className={`${open ? 'block' : 'hidden'} md:block space-y-3 pb-4 md:pb-0 text-white/95 text-base`}>
+        {children}
+      </ul>
+    </div>
+  );
+};
+
 const Footer: React.FC<FooterProps> = ({ onNavigate, onGiftHampersClick }) => {
   const [activeModal, setActiveModal] = useState<'privacy' | 'shipping' | null>(() => {
     const hash = window.location.hash;
@@ -78,137 +99,86 @@ const Footer: React.FC<FooterProps> = ({ onNavigate, onGiftHampersClick }) => {
 
   return (
     <>
-    <footer className="bg-[#2A1E14] text-white pt-24 pb-12 px-4 sm:px-6 lg:px-8 relative z-40">
+    <footer className="relative z-40 bg-[#F14E4E] text-white pt-10 pb-8 px-5 sm:px-8 lg:px-10 mt-6">
+      {/* Wavy top edge, like Eat Better's footer */}
+      <svg aria-hidden="true" viewBox="0 0 1440 48" preserveAspectRatio="none" className="absolute left-0 right-0 bottom-full w-full h-6 sm:h-10 block fill-[#F14E4E]">
+        <path d="M0 48V24C120 4 240 4 360 20s240 24 360 12 240-28 360-24 240 20 360 24v12z" />
+      </svg>
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
-          <div className="col-span-1 md:col-span-2">
-            <a href="/" onClick={(e) => { e.preventDefault(); handleNav('home'); }} className="mb-8 inline-block">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_2.6fr] gap-8 lg:gap-14 mb-8">
+          {/* Brand block */}
+          <div>
+            <a href="/" onClick={(e) => { e.preventDefault(); handleNav('home'); }} className="mb-5 inline-block">
               <Logo manualHeight="h-16" />
             </a>
-            <div className="space-y-4 mb-8">
-              <p className="text-white/60 text-lg leading-relaxed max-w-md font-light">
-                We bring you the authentic taste of Indian heritage, crafted with traditional recipes and premium ingredients to make every bite memorable.
-              </p>
-              <p className="text-white/40 text-sm leading-relaxed max-w-md font-light">
-                What started as treats for family and neighbors has grown into something special but the recipe hasn't changed. Every batch is still made by hand, the old way, because some flavors are worth preserving.
-              </p>
+            <p className="text-white text-lg leading-snug max-w-sm mb-5">
+              Authentic Indian heritage, handcrafted in small batches, the old way.
+            </p>
+            <div className="flex gap-3 mb-5">
+              <a href="https://www.instagram.com/amies_homemadefoods/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-12 h-12 bg-[#FFF5EE] text-[#2F1C1A] flex items-center justify-center rounded-full hover:scale-105 transition-transform">
+                <Instagram size={22} />
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61577122515091" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-12 h-12 bg-[#FFF5EE] text-[#2F1C1A] flex items-center justify-center rounded-full hover:scale-105 transition-transform">
+                <Facebook size={22} />
+              </a>
+              <a href={`https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-12 h-12 bg-[#FFF5EE] text-[#2F1C1A] flex items-center justify-center rounded-full hover:scale-105 transition-transform">
+                <Phone size={22} />
+              </a>
             </div>
-            <div className="flex flex-col gap-6">
-              <div className="flex gap-4">
-                <a 
-                  href="https://www.instagram.com/amies_homemadefoods/?hl=en" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-12 h-12 bg-white/5 flex items-center justify-center rounded-full hover:bg-[#F14E4E] transition-colors"
-                >
-                  <Instagram size={20} />
-                </a>
-                <a 
-                  href="https://www.facebook.com/profile.php?id=61577122515091" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-white/5 flex items-center justify-center rounded-full hover:bg-[#F14E4E] transition-colors"
-                >
-                  <Facebook size={20} />
-                </a>
-              </div>
-              <div className="select-none pointer-events-none">
-                <span className="brand-script text-[#F14E4E] text-3xl opacity-80 block">Homemade with Love</span>
-              </div>
-            </div>
+            <span className="brand-script text-white text-3xl block select-none">Homemade with Love</span>
           </div>
-          
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-[0.2em] mb-8 text-[#F14E4E]">Quick Links</h4>
-            <ul className="space-y-4 text-white/60 text-lg font-medium">
-              <li><a href="/shop" onClick={(e) => { e.preventDefault(); handleNav('shop'); }} className="hover:text-white transition-colors">Shop Collection</a></li>
-              <li><a href="/shop/hampers" onClick={(e) => { e.preventDefault(); if (onGiftHampersClick) { onGiftHampersClick(); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { handleNav('shop'); } }} className="hover:text-white transition-colors">Gift Hampers</a></li>
-              <li><a href="/about" onClick={(e) => { e.preventDefault(); handleNav('about'); }} className="hover:text-white transition-colors">Our Story</a></li>
-              <li><a href="/contact" onClick={(e) => { e.preventDefault(); handleNav('contact'); }} className="hover:text-white transition-colors">Wholesale Inquiry</a></li>
-              <li><a href="/blog" onClick={(e) => { e.preventDefault(); handleNav('blog'); }} className="hover:text-white transition-colors">The Journal</a></li>
-              <li><a href="/faq" onClick={(e) => { e.preventDefault(); handleNav('faq'); }} className="hover:text-white transition-colors">FAQs</a></li>
-              <li><a href="/delivery" onClick={(e) => { e.preventDefault(); handleNav('delivery'); }} className="hover:text-white transition-colors">Delivery in Ahmedabad</a></li>
-              <li><a href="/cities" onClick={(e) => { e.preventDefault(); handleNav('cities'); }} className="hover:text-white transition-colors">Cities We Deliver To</a></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-[0.2em] mb-8 text-[#F14E4E]">Get in Touch</h4>
-            <ul className="space-y-6 text-white/60 text-lg font-medium">
-              <li className="flex gap-4">
-                <Phone size={18} className="text-[#F14E4E] flex-shrink-0" />
-                <a href={`tel:${WHATSAPP_NUMBER}`} className="hover:text-white transition-colors">{WHATSAPP_NUMBER}</a>
-              </li>
-              <li className="flex gap-4">
-                <MapPin size={18} className="text-[#F14E4E] flex-shrink-0" />
-                <a href="https://www.google.com/maps/place/Samasta+Apts./@23.0280391,72.537581,1159m/data=!3m2!1e3!4b1!4m6!3m5!1s0x395e84c3a4a7d991:0x62245b39fac9ed5d!8m2!3d23.0280391!4d72.5401559!16s%2Fg%2F11b90jlbzz?entry=ttu&g_ep=EgoyMDI2MTAyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">1st Floor, A-102 Samasta Apartments, Opp. AMA, Near IIM Road, Ambawadi, Ahmedabad, Gujarat - 380015</a>
-              </li>
-              <li className="flex gap-4">
-                <Mail size={18} className="text-[#F14E4E] flex-shrink-0" />
-                <a href="mailto:hello@amieshomemade.com" className="hover:text-white transition-colors">hello@amieshomemade.com</a>
-              </li>
-            </ul>
+
+          {/* Link groups: accordions on phones, columns on desktop */}
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_1.1fr_1.7fr] md:gap-8">
+            <FooterGroup title="Shop">
+              <li><a href="/shop" onClick={(e) => { e.preventDefault(); handleNav('shop'); }} className="hover:underline">Shop All</a></li>
+              <li><a href="/shop/hampers" onClick={(e) => { e.preventDefault(); if (onGiftHampersClick) { onGiftHampersClick(); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { handleNav('shop'); } }} className="hover:underline">Gift Hampers</a></li>
+              <li><a href="/delivery" onClick={(e) => { e.preventDefault(); handleNav('delivery'); }} className="hover:underline">Delivery in Ahmedabad</a></li>
+              <li><a href="/cities" onClick={(e) => { e.preventDefault(); handleNav('cities'); }} className="hover:underline">Cities We Deliver To</a></li>
+            </FooterGroup>
+            <FooterGroup title="More">
+              <li><a href="/about" onClick={(e) => { e.preventDefault(); handleNav('about'); }} className="hover:underline">Our Story</a></li>
+              <li><a href="/blog" onClick={(e) => { e.preventDefault(); handleNav('blog'); }} className="hover:underline">The Journal</a></li>
+              <li><a href="/faq" onClick={(e) => { e.preventDefault(); handleNav('faq'); }} className="hover:underline">FAQs</a></li>
+              <li><a href="/contact" onClick={(e) => { e.preventDefault(); handleNav('contact'); }} className="hover:underline">Wholesale Inquiry</a></li>
+            </FooterGroup>
+            <FooterGroup title="Policies">
+              <li><a href="/terms" onClick={(e) => { e.preventDefault(); handleNav('terms'); }} className="hover:underline">Terms &amp; Conditions</a></li>
+              <li><a href="/privacy-policy" onClick={(e) => { e.preventDefault(); handleNav('privacyPolicy'); }} className="hover:underline">Privacy Policy</a></li>
+              <li><a href="/refund-policy" onClick={(e) => { e.preventDefault(); handleNav('refundPolicy'); }} className="hover:underline">Refund Policy</a></li>
+              <li><a href="/cancellation-policy" onClick={(e) => { e.preventDefault(); handleNav('cancellationPolicy'); }} className="hover:underline">Cancellation Policy</a></li>
+              <li><button onClick={() => openModal('shipping')} className="hover:underline text-left">Shipping Terms</button></li>
+            </FooterGroup>
+            <FooterGroup title="Contact">
+              <li className="flex gap-3"><Phone size={16} className="mt-1 shrink-0" /><a href={`tel:${WHATSAPP_NUMBER}`} className="hover:underline">{WHATSAPP_NUMBER}</a></li>
+              <li className="flex gap-3"><Mail size={16} className="mt-1 shrink-0" /><a href="mailto:hello@amieshomemade.com" className="hover:underline break-all">hello@amieshomemade.com</a></li>
+              <li className="flex gap-3"><MapPin size={16} className="mt-1 shrink-0" /><a href="https://www.google.com/maps/place/Samasta+Apts./@23.0280391,72.537581,1159m/data=!3m2!1e3!4b1!4m6!3m5!1s0x395e84c3a4a7d991:0x62245b39fac9ed5d!8m2!3d23.0280391!4d72.5401559!16s%2Fg%2F11b90jlbzz?entry=ttu&g_ep=EgoyMDI2MTAyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" className="hover:underline">1st Floor, A-102 Samasta Apartments, Opp. AMA, Near IIM Road, Ambawadi, Ahmedabad, Gujarat - 380015</a></li>
+            </FooterGroup>
           </div>
         </div>
-        
-        {/* Payment Trust Strip */}
-        <div className="py-10 border-t border-white/5">
-          <div className="flex flex-wrap items-center justify-center gap-8 opacity-80">
+
+        {/* Payment + trust strip */}
+        <div className="py-6 border-t border-white/25">
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8">
             <img src="https://ik.imagekit.io/amieshomemade/mastecard.png" alt="Mastercard" className="h-8 w-auto object-contain" />
             <img src="https://ik.imagekit.io/amieshomemade/VISA.png" alt="Visa" className="h-7 w-auto object-contain" />
             <img src="https://ik.imagekit.io/amieshomemade/how-does-upi-work.avif" alt="UPI" className="h-8 w-auto object-contain" />
             <a href="https://razorpay.com/" target="_blank" rel="noopener noreferrer">
               <img referrerPolicy="origin" src="https://badges.razorpay.com/badge-light.png" style={{ height: '45px', width: '113px' }} alt="Razorpay | Payment Gateway | Neobank" />
             </a>
-            {/* Amazon availability badge */}
-            <a
-              href="https://surl.lt/gggvon"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-white px-4 py-2 rounded-full hover:scale-105 transition-transform"
-            >
+            <a href="https://surl.lt/gggvon" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-white px-4 py-2 rounded-full hover:scale-105 transition-transform">
               <span className="text-[#2A1E14] text-xs font-semibold">Also on</span>
               <img src="https://ik.imagekit.io/amieshomemade/Amazon-logo-meaning.jpg" alt="Amazon" className="h-5 w-auto object-contain" />
             </a>
-            {/* FSSAI Badge */}
             <div className="flex items-center gap-3">
-              <img
-                src="https://ik.imagekit.io/amieshomemade/fssai8862.jpg"
-                alt="FSSAI Registered"
-                className="h-10 w-auto object-contain bg-white rounded-md p-1"
-              />
-              <span className="text-white/50 text-xs">
-                FSSAI Reg. No. <strong className="text-white/70">20726034001023</strong>
-              </span>
+              <img src="https://ik.imagekit.io/amieshomemade/fssai8862.jpg" alt="FSSAI Registered" className="h-10 w-auto object-contain bg-white rounded-md p-1" />
+              <span className="text-white/90 text-xs">FSSAI Reg. No. <strong>20726034001023</strong></span>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-xs uppercase tracking-widest text-white/40 font-semibold text-center md:text-left">
-          <p>© 2026 Amie's Homemade. All rights reserved.</p>
-          <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-            <a href="/terms" onClick={(e) => { e.preventDefault(); handleNav('terms'); }} className="hover:text-white transition-colors cursor-pointer">
-              Terms & Conditions
-            </a>
-            <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); handleNav('privacyPolicy'); }} className="hover:text-white transition-colors cursor-pointer">
-              Privacy Policy
-            </a>
-            <a href="/refund-policy" onClick={(e) => { e.preventDefault(); handleNav('refundPolicy'); }} className="hover:text-white transition-colors cursor-pointer">
-              Refund Policy
-            </a>
-            <a href="/cancellation-policy" onClick={(e) => { e.preventDefault(); handleNav('cancellationPolicy'); }} className="hover:text-white transition-colors cursor-pointer">
-              Cancellation Policy
-            </a>
-            <button
-              onClick={() => openModal('shipping')}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Shipping Terms
-            </button>
-          </div>
-        </div>
+        <p className="pt-5 border-t border-white/25 text-sm text-white/90">© 2026 Amie's Homemade. All rights reserved.</p>
       </div>
-
     </footer>
 
       {/* Shipping Terms Modal — rendered outside <footer> to escape z-40 stacking context */}
