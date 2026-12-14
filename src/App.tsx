@@ -36,17 +36,17 @@ import { ChatBubble, Crate } from './components/HandIcons.tsx';
 const PAGE_SEO: Record<string, { title: string; description: string; canonical: string; ogTitle: string; ogDescription: string }> = {
   home: {
     title: "Amie's Homemade | Mukhwas & Homemade Delights in Ahmedabad",
-    description: "Buy handmade mukhwas, granola, chai masala & dry fruit milk masala online from Ahmedabad. Made fresh in small batches with no preservatives. Pan-India delivery.",
+    description: "Buy handmade mukhwas online from Ahmedabad. Cranberry Mix, Chatpati Mango, Kharek Coconut Almond, Amla Ginger & more. Made fresh in small batches with no preservatives. Pan-India delivery.",
     canonical: "https://amieshomemade.com",
     ogTitle: "Buy Homemade Mukhwas Online | Amie's Homemade",
     ogDescription: "Handmade mukhwas in small batches: Cranberry Mix, Chatpati Mango, Kharek Coconut Almond, Amla Ginger & more. No preservatives. Delivered across India.",
   },
   shop: {
     title: "Buy Mukhwas & Wellness Treats Online Ahmedabad | Amie's Homemade",
-    description: "Buy homemade mukhwas, granola & masalas online from Ahmedabad. Amla Ginger, Chatpati Mango, Kharek Coconut Almond & more. No preservatives. Pan-India delivery.",
+    description: "Buy homemade mukhwas online from Ahmedabad. Amla Ginger, Chatpati Mango, Kharek Coconut Almond & more. No preservatives. Pan-India delivery.",
     canonical: "https://amieshomemade.com/shop",
     ogTitle: "Buy Mukhwas & Wellness Treats Online | Amie's Homemade Ahmedabad",
-    ogDescription: "Order authentic homemade mukhwas, granola & masalas online from Ahmedabad. Fresh, no preservatives. Pan-India delivery.",
+    ogDescription: "Order authentic homemade mukhwas online from Ahmedabad. Fresh, no preservatives. Pan-India delivery.",
   },
   about: {
     title: "Our Story | Amie's Homemade — Homemade Mukhwas Brand in Ahmedabad",

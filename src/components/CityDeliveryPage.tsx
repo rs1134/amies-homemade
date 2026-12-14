@@ -122,7 +122,7 @@ const CityPage: React.FC<{ city: City; onShopClick: () => void; onNavigateToCity
           </h1>
           <div className="w-16 h-1.5 bg-coral rounded-full mx-auto mb-6" />
           <p className="max-w-2xl mx-auto text-[#4A3728]/70 text-lg leading-relaxed mb-10">
-            {city.tagline}. Order fresh homemade mukhwas, granola, chai masala &amp; gift hampers made by Ami Shah in Ahmedabad —
+            {city.tagline}. Order fresh homemade mukhwas made by Ami Shah in Ahmedabad —
             shipped directly to your door in {city.name}. No preservatives. Made in small batches with love.
           </p>
 
