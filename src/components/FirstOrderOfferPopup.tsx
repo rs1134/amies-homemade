@@ -10,7 +10,7 @@ interface Props {
   onShop: () => void;
 }
 
-// First-visit pop-up for the FIRSTTIME coupon (flat ₹50 off above ₹500, set up in Shopflo).
+// First-visit pop-up for the FIRSTTIME coupon (flat ₹100 off above ₹500, set up in Shopflo).
 // Shows once per browser session, after a short delay.
 const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
   const [open, setOpen] = useState(false);
@@ -67,7 +67,7 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
         <div className="relative z-10">
           <span className="brand-rounded text-[#F04E4E] font-bold text-[11px] uppercase tracking-[0.3em]">Welcome gift</span>
           <h2 className="serif text-3xl sm:text-4xl font-bold text-[#4A3728] leading-tight mt-2">
-            Flat <span className="text-[#F04E4E]">₹50 off</span><br />your first order
+            Flat <span className="text-[#F04E4E]">₹100 off</span><br />your first order
           </h2>
           <p className="mt-2 text-sm text-[#4A3728]/70 brand-rounded">On orders above ₹500</p>
 
