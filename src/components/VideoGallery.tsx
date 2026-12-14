@@ -10,6 +10,8 @@ interface ReelVideo {
   // for ImageKit URLs. Omit for ImageKit-hosted videos; posterFor() derives
   // it automatically for those.
   poster?: string;
+  // When set, this reel's Shop button opens that product instead of the mukhwas tab.
+  productName?: string;
 }
 
 // Add more entries here as videos come in — each just needs a hosted URL
@@ -39,6 +41,13 @@ const REELS: ReelVideo[] = [
     url: 'https://ik.imagekit.io/amieshomemade/0BAC5AEA-2AC3-4E93-965C-11AA6622FA80.mp4',
     title: 'Loved by Our Community',
   },
+  {
+    id: 'reel-9',
+    // ImageKit transform keeps the 169 MB original down to ~3 MB for phones.
+    url: 'https://ik.imagekit.io/amieshomemade/Ami%20Reel%203.mp4?tr=w-540,q-60',
+    title: 'Tender Coconut Vanilla Chips',
+    productName: 'Tender Coconut Vanilla Chips',
+  },
 ];
 
 // ImageKit can extract a real thumbnail frame from a hosted video by
@@ -50,9 +59,11 @@ const posterFor = (videoUrl: string) => `${videoUrl.split('?')[0]}/ik-thumbnail.
 interface GalleryProps {
   /** Opens the Handcrafted Mukhwas shop tab. */
   onShopMukhwas?: () => void;
+  /** Opens a specific product by name. */
+  onShopProduct?: (productName: string) => void;
 }
 
-const ReelCard: React.FC<{ reel: ReelVideo } & GalleryProps> = ({ reel, onShopMukhwas }) => {
+const ReelCard: React.FC<{ reel: ReelVideo } & GalleryProps> = ({ reel, onShopMukhwas, onShopProduct }) => {
   const [muted, setMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -104,8 +115,8 @@ const ReelCard: React.FC<{ reel: ReelVideo } & GalleryProps> = ({ reel, onShopMu
       <div className="flex items-center gap-2 px-2 pt-3 pb-2">
         <p className="min-w-0 flex-1 text-[#2F1C1A] font-semibold text-[15px] leading-snug line-clamp-2">{reel.title}</p>
         <button
-          onClick={() => onShopMukhwas?.()}
-          aria-label="Shop handcrafted mukhwas"
+          onClick={() => (reel.productName ? onShopProduct?.(reel.productName) : onShopMukhwas?.())}
+          aria-label={reel.productName ? `Shop ${reel.productName}` : 'Shop handcrafted mukhwas'}
           className="shrink-0 h-11 px-3 rounded-lg border-2 border-[#2F1C1A] bg-white text-[#2F1C1A] text-xs font-extrabold uppercase tracking-wide flex items-center gap-1.5 shadow-[2px_2px_0_#2F1C1A] active:translate-y-px active:shadow-none hover:bg-[#FFF1E3] transition"
         >
           Shop <ArrowRight size={16} />
@@ -115,7 +126,7 @@ const ReelCard: React.FC<{ reel: ReelVideo } & GalleryProps> = ({ reel, onShopMu
   );
 };
 
-const VideoGallery: React.FC<GalleryProps> = ({ onShopMukhwas }) => {
+const VideoGallery: React.FC<GalleryProps> = ({ onShopMukhwas, onShopProduct }) => {
   const trackRef = useRef<HTMLDivElement>(null);
   if (REELS.length === 0) return null;
 
@@ -133,7 +144,7 @@ const VideoGallery: React.FC<GalleryProps> = ({ onShopMukhwas }) => {
           Watch &amp; Shop
         </h2>
         <div ref={trackRef} className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide">
-          {REELS.map(reel => <ReelCard key={reel.id} reel={reel} onShopMukhwas={onShopMukhwas} />)}
+          {REELS.map(reel => <ReelCard key={reel.id} reel={reel} onShopMukhwas={onShopMukhwas} onShopProduct={onShopProduct} />)}
         </div>
         <div className="mt-6 flex justify-center gap-3 xl:hidden">
           <button onClick={() => scrollBy(-1)} aria-label="Previous videos" className="w-12 h-10 rounded-lg border-2 border-[#2F1C1A] bg-white text-[#2F1C1A] flex items-center justify-center shadow-[2px_2px_0_#2F1C1A] active:translate-y-px active:shadow-none transition">
