@@ -1418,6 +1418,7 @@ const App: React.FC = () => {
                       key={product.id}
                       product={product}
                       badge={badge}
+                      hideBestseller
                       href={`/${product.category === Category.GIFTING ? 'gifting' : 'shop'}/${slugify(product.name)}`}
                       onOpen={openProduct}
                       onAddToCart={(p, w) => addToCart(p, w, undefined, false)}

@@ -18,6 +18,8 @@ interface ProductTileProps {
   href: string;
   /** Overrides the automatic top-left badge (Best Trial Pack / Bestseller / New). */
   badge?: string;
+  /** Hide the automatic "Bestseller" badge (used in Crowd Favourites, where everything is a bestseller). */
+  hideBestseller?: boolean;
   onOpen: (product: Product) => void;
   /** Called with the chosen pack size (undefined = the product's default). */
   onAddToCart: (product: Product, weight?: string) => void;
@@ -26,7 +28,7 @@ interface ProductTileProps {
 // Card used on the home-page bestsellers and the shop grid: photo with badge +
 // rating, name, one-line description, price / MRP / % off, pack-size dropdown
 // (only when the product has more than one size) and Add to Cart.
-export default function ProductTile({ product, href, badge, onOpen, onAddToCart }: ProductTileProps) {
+export default function ProductTile({ product, href, badge, hideBestseller, onOpen, onAddToCart }: ProductTileProps) {
   const [justAdded, setJustAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const weights = product.weights && product.weights.length > 1 ? product.weights : null;
@@ -39,7 +41,7 @@ export default function ProductTile({ product, href, badge, onOpen, onAddToCart 
   const needsOptions = !!product.subOptions;
   const tagline = PRODUCT_TAGLINES[product.id];
   const isOOS = !!product.outOfStock;
-  const label = badge ?? (BEST_VALUE_IDS.has(product.id) ? 'Best Trial Pack' : BESTSELLER_IDS.has(product.id) ? 'Bestseller' : product.isNew ? 'New' : '');
+  const label = badge ?? (BEST_VALUE_IDS.has(product.id) ? 'Best Trial Pack' : BESTSELLER_IDS.has(product.id) && !hideBestseller ? 'Bestseller' : product.isNew ? 'New' : '');
   // Second photo, shown on hover (desktop). Only fetched after the first hover.
   const isVideo = (u: string) => /\.(mp4|mov|webm)(\?|$)/i.test(u);
   const hoverImg = product.images?.find(u => !isVideo(u) && u.split('?')[0] !== product.image.split('?')[0]);
