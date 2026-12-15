@@ -169,7 +169,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onOpen,
           <div className="absolute top-3 left-3">
             <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-emerald-800 text-[9px] font-semibold brand-rounded uppercase tracking-[0.15em] bg-white/85 backdrop-blur-sm ring-1 ring-emerald-600/25">
               <Check size={8} strokeWidth={3} />
-              Best Trial Pack
+              Best Value
             </span>
           </div>
         )}
