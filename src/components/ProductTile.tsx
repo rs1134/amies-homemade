@@ -84,7 +84,7 @@ export default function ProductTile({ product, href, badge, hideBestseller, onOp
             />
           )}
           {label && !isOOS && (
-            <span className={`absolute top-3 left-3 text-[10px] sm:text-xs font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-md ${label === 'Best Trial Pack' ? 'bg-[#2E9E5B] text-white' : 'bg-[#FBD15B] text-[#4A3728]'}`}>
+            <span className={`absolute top-3 left-3 uppercase rounded-md ${label === 'Best Trial Pack' ? 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#2E9E5B] text-white' : label === 'Bestseller' ? 'text-[9px] sm:text-[10px] font-bold tracking-widest px-2 py-0.5 bg-white/85 backdrop-blur-sm text-[#4A3728]/80 shadow-sm' : 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#FBD15B] text-[#4A3728]'}`}>
               {label}
             </span>
           )}
