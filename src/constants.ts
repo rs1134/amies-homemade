@@ -454,7 +454,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'm14',
-    name: 'Everyday Mukhwas Trio',
+    name: 'Mukhwas Trial Pack',
     category: Category.MUKHWAS,
     price: 749,
     mrp: 928,

@@ -5,7 +5,7 @@
 // product copy already says so). Products without an entry fall back to a
 // clamped version of their description.
 export const PRODUCT_TAGLINES: Record<string, string> = {
-  m14: 'Three of our best-loved mukhwas in one box. The easiest way to find your favourite.',
+  m14: 'The perfect first order. Three signature mukhwas in one box, a little taste of everything Amie\'s Homemade makes.',
   m1: 'Light, tangy amla and ginger. A traditional blend to refresh your taste after meals.',
   sf3: 'Sun-dried kharek, toasted coconut and whole almonds. Sweet, crunchy, zero added sugar.',
   m4: 'Light, crunchy tender coconut from Kerala. A tropical escape after every meal.',
