@@ -12,6 +12,9 @@ const ikImg = (url: string, w: number) => {
 // Combo with the biggest discount: gets a green flashing "Highest Savings" tag on its card.
 const HIGHEST_SAVINGS_IDS = new Set(['m16']);
 
+// Products that show a custom yellow tag instead of the default one (e.g. "New").
+const CUSTOM_TAGS: Record<string, string> = { m15: 'Winter Special' };
+
 interface ProductTileProps {
   product: Product;
   href: string;
@@ -40,7 +43,7 @@ export default function ProductTile({ product, href, badge, hideBestseller, onOp
   const needsOptions = !!product.subOptions;
   const tagline = PRODUCT_TAGLINES[product.id];
   const isOOS = !!product.outOfStock;
-  const label = badge ?? (HIGHEST_SAVINGS_IDS.has(product.id) ? 'Highest Savings' : BEST_VALUE_IDS.has(product.id) ? 'Best Value' : BESTSELLER_IDS.has(product.id) && !hideBestseller ? 'Bestseller' : product.isNew ? 'New' : '');
+  const label = badge ?? CUSTOM_TAGS[product.id] ?? (HIGHEST_SAVINGS_IDS.has(product.id) ? 'Highest Savings' : BEST_VALUE_IDS.has(product.id) ? 'Best Value' : BESTSELLER_IDS.has(product.id) && !hideBestseller ? 'Bestseller' : product.isNew ? 'New' : '');
   // Second photo, shown on hover (desktop). Only fetched after the first hover.
   const isVideo = (u: string) => /\.(mp4|mov|webm)(\?|$)/i.test(u);
   const hoverImg = product.images?.find(u => !isVideo(u) && u.split('?')[0] !== product.image.split('?')[0]);
