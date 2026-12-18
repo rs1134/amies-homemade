@@ -29,6 +29,7 @@
     { "source": "/api/shiprocket-checkout/order-webhook", "destination": "/api/shiprocket-checkout?endpoint=order-webhook" },
     { "source": "/api/shopflo-checkout/token", "destination": "/api/shopflo-checkout?endpoint=token" },
     { "source": "/api/shopflo-checkout/order-webhook", "destination": "/api/shopflo-checkout?endpoint=order-webhook" },
+    { "source": "/api/shopflo-checkout/abandoned-webhook", "destination": "/api/shopflo-checkout?endpoint=abandoned-webhook" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "crons": [

@@ -417,6 +417,18 @@ async function orderWebhook(req: any, res: any) {
       await sendOrderConfirmationEmail({ to: email, orderId, name, itemsSummary, address, city, grandTotal, payment });
     }
 
+    // They bought: drop any pending abandoned-cart reminder for them.
+    try {
+      const phone10 = String(phone).replace(/\D/g, '').slice(-10);
+      await sql`
+        DELETE FROM abandoned_carts
+        WHERE (${email} <> '' AND lower(email) = lower(${email}))
+           OR (${phone10} <> '' AND right(regexp_replace(phone, '[^0-9]', '', 'g'), 10) = ${phone10})
+      `;
+    } catch (err: any) {
+      console.error('[shopflo-checkout/order-webhook] abandoned-cart cleanup failed:', err.message);
+    }
+
     return res.status(200).json({ success_url: successUrl, platform_order_id: orderId });
   } catch (err: any) {
     console.error('[shopflo-checkout/order-webhook] Failed:', err.message);
@@ -426,12 +438,93 @@ async function orderWebhook(req: any, res: any) {
   }
 }
 
+// --- Abandoned checkout webhook (called by Shopflo) ---
+//
+// Since the live checkout moved to Shopflo, shoppers type their phone/email
+// inside Shopflo's own window, so the site's old save-abandoned-cart path
+// (CheckoutView.tsx) never runs and the daily reminder cron had nothing to
+// send. Shopflo can POST every abandoned checkout here instead
+// (Shopflo dashboard: Settings > Integrations > Abandoned Webhook).
+//
+// We keep ONLY checkouts where the shopper ticked Shopflo's marketing
+// consent (customer.marketing_consent === true): those rows go into the same
+// abandoned_carts table, and the existing cron
+// (api/cron/send-abandoned-cart-reminders.ts) sends the reminder.
+//
+// Shopflo documents no signature for this webhook, so the URL configured in
+// Shopflo must carry ?key=<SHOPFLO_ABANDONED_WEBHOOK_SECRET>. Without the env
+// var set, every call is rejected, so nobody can plant carts that would make
+// the cron email arbitrary addresses.
+async function abandonedWebhook(req: any, res: any) {
+  const secret = process.env.SHOPFLO_ABANDONED_WEBHOOK_SECRET;
+  const given = String(req.query.key || req.headers['x-webhook-key'] || '');
+  const ok = !!secret && given.length === secret.length &&
+    crypto.timingSafeEqual(Buffer.from(given), Buffer.from(secret));
+  if (!ok) return res.status(401).json({ error: 'Unauthorized' });
+
+  const body = req.body || {};
+  const c = body.checkout || body.data || body;
+  const customer = c.customer || {};
+  const checkoutId = String(c.checkout_id || c.id || c.cart_token || '');
+  const email = String(c.email || customer.email || '').trim();
+  const phone = String(c.phone || customer.phone || c.shipping_address?.phone || '').trim();
+  const consent = customer.marketing_consent === true || c.marketing_consent === true;
+
+  if (!checkoutId || (!email && !phone)) return res.status(200).json({ ok: true, skipped: 'no contact' });
+  if (!consent) return res.status(200).json({ ok: true, skipped: 'no marketing consent' });
+
+  const lineItems: any[] = Array.isArray(c.line_items) ? c.line_items : [];
+  const itemsSummary = lineItems.map((item: any) =>
+    `${item.quantity || 1}x ${item.variant_id ? describeVariant(String(item.variant_id)) : (item.title || item.name || 'item')}`
+  ).join('\n');
+  if (!itemsSummary) return res.status(200).json({ ok: true, skipped: 'empty cart' });
+
+  const name = [customer.first_name, customer.last_name].filter(Boolean).join(' ') ||
+    c.shipping_address?.name || '';
+  const grandTotal = Math.round(Number(c.total_price || c.subtotal_price || 0));
+  const rawUrl = String(c.abandoned_checkout_url || '');
+  // Only keep a link that really points at Shopflo, so a bad payload can't
+  // put some other site's link into our reminder email.
+  let checkoutUrl = '';
+  try {
+    const u = new URL(rawUrl);
+    if (u.protocol === 'https:' && /(^|\.)shopflo\.(co|com)$/.test(u.hostname)) checkoutUrl = u.toString();
+  } catch { /* no usable link: email falls back to the site's checkout page */ }
+
+  const dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl) return res.status(200).json({ ok: true, warning: 'no db configured' });
+
+  try {
+    const sql = neon(dbUrl);
+    await sql`ALTER TABLE abandoned_carts ADD COLUMN IF NOT EXISTS checkout_url TEXT`;
+    await sql`
+      INSERT INTO abandoned_carts (session_id, email, name, phone, city, items_summary, grand_total, whatsapp_opt_in, checkout_url, updated_at)
+      VALUES (${'sf_' + checkoutId}, ${email}, ${name}, ${phone}, ${c.shipping_address?.city || ''}, ${itemsSummary}, ${grandTotal}, ${consent}, ${checkoutUrl || null}, now())
+      ON CONFLICT (session_id) DO UPDATE SET
+        email = excluded.email,
+        name = excluded.name,
+        phone = excluded.phone,
+        city = excluded.city,
+        items_summary = excluded.items_summary,
+        grand_total = excluded.grand_total,
+        whatsapp_opt_in = excluded.whatsapp_opt_in,
+        checkout_url = excluded.checkout_url,
+        updated_at = now()
+    `;
+    return res.status(200).json({ ok: true });
+  } catch (err: any) {
+    console.error('[shopflo-checkout/abandoned-webhook] Failed:', err.message);
+    return res.status(200).json({ ok: false });
+  }
+}
+
 export default async function handler(req: any, res: any) {
   const endpoint = String(req.query.endpoint || '');
 
   if (req.method === 'POST') {
     if (endpoint === 'token') return createToken(req, res);
     if (endpoint === 'order-webhook') return orderWebhook(req, res);
+    if (endpoint === 'abandoned-webhook') return abandonedWebhook(req, res);
     return res.status(404).json({ error: 'Unknown endpoint' });
   }
   return res.status(405).json({ error: 'Method not allowed' });
