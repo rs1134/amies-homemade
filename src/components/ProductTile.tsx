@@ -86,8 +86,8 @@ export default function ProductTile({ product, href, badge, hideBestseller, onOp
             />
           )}
           {label && !isOOS && (
-            <span className={`absolute top-3 left-3 uppercase rounded-md ${label === 'Highest Savings' ? 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#2E9E5B] text-white animate-tag-flash' : label === 'Best Value' ? 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#2E9E5B] text-white' : label === 'Bestseller' ? 'text-[9px] sm:text-[10px] font-bold tracking-widest px-2 py-0.5 bg-white/85 backdrop-blur-sm text-[#4A3728]/80 shadow-sm' : 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#FBD15B] text-[#4A3728]'}`}>
-              {label}
+            <span className={`absolute top-3 left-3 uppercase rounded-md ${label === 'Winter Special' ? 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-gradient-to-br from-[#EAF6FF] via-[#BFE0F7] to-[#8CC4EC] text-[#164E7C] ring-1 ring-white/80 shadow-[0_0_10px_rgba(140,196,236,0.7)] backdrop-blur-sm' : label === 'Highest Savings' ? 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#2E9E5B] text-white animate-tag-flash' : label === 'Best Value' ? 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#2E9E5B] text-white' : label === 'Bestseller' ? 'text-[9px] sm:text-[10px] font-bold tracking-widest px-2 py-0.5 bg-white/85 backdrop-blur-sm text-[#4A3728]/80 shadow-sm' : 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#FBD15B] text-[#4A3728]'}`}>
+              {label === 'Winter Special' ? '❄ ' : ''}{label}
             </span>
           )}
           {isOOS && (
