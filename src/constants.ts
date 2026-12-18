@@ -492,6 +492,7 @@ export const PRODUCTS: Product[] = [
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(6)_Pmm7gKkpw.jpg',
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(24)_HQvaLeprU.jpg',
       'https://ik.imagekit.io/amieshomemade/ChatGPT%20Image%20Jun%2028,%202026,%2009_58_40%20AM.png?updatedAt=1782705910617',
+      'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Mukhwaas%20Collection.png',
     ],
     ingredients: ['Cranberries', 'Black Grapes', 'Kismis', 'Almonds', 'Anardana Churan', 'Raw Mango', 'Kharek', 'Coconut', 'Natural Flavouring Substance', 'Black Sesame', 'White Sesame', 'Ajwain', 'Suva (Dill Seeds)', 'Saunf', 'Dhana Dal', 'Amla', 'Turmeric', 'Ginger', 'Black Pepper', 'Black Salt', 'Vanilla Extract', 'Salt', 'Sugar'],
     prices: { '1005 G': 1349 },
