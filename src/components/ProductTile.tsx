@@ -13,6 +13,9 @@ const ikImg = (url: string, w: number) => {
 // "No Added Sugar" pill. Add an id here only once the claim is confirmed.
 const NO_ADDED_SUGAR_IDS = new Set(['sf3', 'm12', 'm13', 'm10']);
 
+// Combo with the biggest discount: gets a red "Highest Savings" tag on its card.
+const HIGHEST_SAVINGS_IDS = new Set(['m16']);
+
 interface ProductTileProps {
   product: Product;
   href: string;
@@ -41,7 +44,7 @@ export default function ProductTile({ product, href, badge, hideBestseller, onOp
   const needsOptions = !!product.subOptions;
   const tagline = PRODUCT_TAGLINES[product.id];
   const isOOS = !!product.outOfStock;
-  const label = badge ?? (BEST_VALUE_IDS.has(product.id) ? 'Best Value' : BESTSELLER_IDS.has(product.id) && !hideBestseller ? 'Bestseller' : product.isNew ? 'New' : '');
+  const label = badge ?? (HIGHEST_SAVINGS_IDS.has(product.id) ? 'Highest Savings' : BEST_VALUE_IDS.has(product.id) ? 'Best Value' : BESTSELLER_IDS.has(product.id) && !hideBestseller ? 'Bestseller' : product.isNew ? 'New' : '');
   // Second photo, shown on hover (desktop). Only fetched after the first hover.
   const isVideo = (u: string) => /\.(mp4|mov|webm)(\?|$)/i.test(u);
   const hoverImg = product.images?.find(u => !isVideo(u) && u.split('?')[0] !== product.image.split('?')[0]);
@@ -84,7 +87,7 @@ export default function ProductTile({ product, href, badge, hideBestseller, onOp
             />
           )}
           {label && !isOOS && (
-            <span className={`absolute top-3 left-3 uppercase rounded-md ${label === 'Best Value' ? 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#2E9E5B] text-white' : label === 'Bestseller' ? 'text-[9px] sm:text-[10px] font-bold tracking-widest px-2 py-0.5 bg-white/85 backdrop-blur-sm text-[#4A3728]/80 shadow-sm' : 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#FBD15B] text-[#4A3728]'}`}>
+            <span className={`absolute top-3 left-3 uppercase rounded-md ${label === 'Highest Savings' ? 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#F14E4E] text-white' : label === 'Best Value' ? 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#2E9E5B] text-white' : label === 'Bestseller' ? 'text-[9px] sm:text-[10px] font-bold tracking-widest px-2 py-0.5 bg-white/85 backdrop-blur-sm text-[#4A3728]/80 shadow-sm' : 'text-[10px] sm:text-xs font-extrabold tracking-wide px-2.5 py-1 bg-[#FBD15B] text-[#4A3728]'}`}>
               {label}
             </span>
           )}

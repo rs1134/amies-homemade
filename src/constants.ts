@@ -477,8 +477,8 @@ export const PRODUCTS: Product[] = [
     id: 'm16',
     name: 'Family Mukhwas Box',
     category: Category.MUKHWAS,
-    price: 1349,
-    mrp: 1527,
+    price: 1354,
+    mrp: 1692,
     weight: '1005 G',
     isNew: true,
     description: 'Six of our best-loved mukhwas in one big box: tangy Cranberry Mix, Chatpati Mango, sweet-crunchy Kharek Coconut Almond, Digestive Crunch, zesty Amla Ginger and light, tropical Tender Coconut Vanilla Chips. Something for everyone at the table, and plenty to share, at a special combo price. Free shipping across India.',
@@ -495,7 +495,7 @@ export const PRODUCTS: Product[] = [
       'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Mukhwaas%20Collection.png',
     ],
     ingredients: ['Cranberries', 'Black Grapes', 'Kismis', 'Almonds', 'Anardana Churan', 'Raw Mango', 'Kharek', 'Coconut', 'Natural Flavouring Substance', 'Black Sesame', 'White Sesame', 'Ajwain', 'Suva (Dill Seeds)', 'Saunf', 'Dhana Dal', 'Amla', 'Turmeric', 'Ginger', 'Black Pepper', 'Black Salt', 'Vanilla Extract', 'Salt', 'Sugar'],
-    prices: { '1005 G': 1349 },
+    prices: { '1005 G': 1354 },
   },
 
   // --- SWEETS ---
