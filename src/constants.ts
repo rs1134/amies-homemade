@@ -497,6 +497,26 @@ export const PRODUCTS: Product[] = [
     ingredients: ['Cranberries', 'Black Grapes', 'Kismis', 'Almonds', 'Anardana Churan', 'Raw Mango', 'Kharek', 'Coconut', 'Natural Flavouring Substance', 'Black Sesame', 'White Sesame', 'Ajwain', 'Suva (Dill Seeds)', 'Saunf', 'Dhana Dal', 'Amla', 'Turmeric', 'Ginger', 'Black Pepper', 'Black Salt', 'Vanilla Extract', 'Salt', 'Sugar'],
     prices: { '1005 G': 1354 },
   },
+  {
+    id: 'm17',
+    name: 'Digestive Combo',
+    category: Category.MUKHWAS,
+    price: 810,
+    mrp: 900,
+    weight: '570 G',
+    isNew: true,
+    description: 'Four of our after-meal favourites in one combo: zesty Amla Ginger, naturally sweet Amla Ginger Beet, tangy Ginger Chat and the seed-rich Digestive Crunch. A traditional way to freshen your palate and round off every meal, at a special combo price. Free shipping across India.',
+    image: 'https://ik.imagekit.io/amieshomemade/Colorful%20Homemade%20Mukhwaas%20Jar%20Collection.png',
+    images: [
+      'https://ik.imagekit.io/amieshomemade/Colorful%20Homemade%20Mukhwaas%20Jar%20Collection.png',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(6)_Pmm7gKkpw.jpg',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(21)_rjiVJVPS3.jpg',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(12)_6VRr_dQg8.jpg',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(20)_9Vt-dPhkV.jpg',
+    ],
+    ingredients: ['Amla', 'Ginger', 'Beet', 'Chaat Masala', 'Black Sesame', 'White Sesame', 'Ajwain', 'Suva (Dill Seeds)', 'Saunf', 'Dhana Dal', 'Turmeric', 'Black Pepper', 'Black Salt', 'Salt', 'Sugar'],
+    prices: { '570 G': 810 },
+  },
 
   // --- SWEETS ---
   {
