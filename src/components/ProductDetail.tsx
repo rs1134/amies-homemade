@@ -5,7 +5,7 @@ import { Product, CartItem } from '../types.ts';
 import { FSSAI_LICENSE, categoryLabel } from '../constants.ts';
 import { trackMetaEvent } from '../metaTracking.ts';
 import { isVideoUrl } from '../mediaUtils.ts';
-import ProductCard from './ProductCard.tsx';
+import ProductCard, { BESTSELLER_IDS } from './ProductCard.tsx';
 
 // Resize ImageKit images on the fly so the gallery loads fast (some source
 // files are 20MB+ raw uploads). Leaves non-ImageKit URLs untouched.
@@ -207,6 +207,13 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onAddToCart, onB
                   ))}
                 </div>
               </div>
+
+              {/* Same tag as the shop card, so a shopper remembers this is a bestseller */}
+              {BESTSELLER_IDS.has(product.id) && !product.outOfStock && (
+                <span className="absolute top-3 left-3 z-10 pointer-events-none uppercase rounded-md text-[9px] sm:text-[10px] font-bold tracking-widest px-2 py-0.5 bg-white/85 backdrop-blur-sm text-[#4A3728]/80 shadow-sm">
+                  Bestseller
+                </span>
+              )}
 
               {gallery.length > 1 && !imageError && (
                 <div className="absolute inset-0 hidden md:flex items-center justify-between px-3 pointer-events-none z-10">
