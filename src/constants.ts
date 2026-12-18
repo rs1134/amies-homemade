@@ -513,6 +513,8 @@ export const PRODUCTS: Product[] = [
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(21)_rjiVJVPS3.jpg',
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(12)_6VRr_dQg8.jpg',
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(20)_9Vt-dPhkV.jpg',
+      'https://ik.imagekit.io/amieshomemade/ChatGPT%20Image%20Jun%2028,%202026,%2009_58_40%20AM.png?updatedAt=1782705910617',
+      'https://ik.imagekit.io/amieshomemade/Colorful%20Homemade%20Mukhwaas%20Jar%20Collection.png',
     ],
     ingredients: ['Amla', 'Ginger', 'Beet', 'Chaat Masala', 'Black Sesame', 'White Sesame', 'Ajwain', 'Suva (Dill Seeds)', 'Saunf', 'Dhana Dal', 'Turmeric', 'Black Pepper', 'Black Salt', 'Salt', 'Sugar'],
     prices: { '570 G': 810 },
