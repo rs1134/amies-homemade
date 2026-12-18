@@ -34,6 +34,7 @@ const PRODUCT_NAMES: Record<string, string> = {
   m15: 'Winter Wellness Combo',
   m9: 'Tender Coconut Chocolate Chips',
   m14: 'Mukhwas Trial Pack',
+  m16: 'Family Mukhwas Box',
   sw1: 'Pista Ghugra / Rava Dryfruit Ghugra',
   sw3: 'Kaju/Badam/Pista Badam Rotla',
   sw4: 'Kaju / Badam / Pista Badam Puri',

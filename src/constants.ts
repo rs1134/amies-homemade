@@ -473,6 +473,28 @@ export const PRODUCTS: Product[] = [
     prices: { '390 G': 637 },
     rating: 5, reviewCount: 41
   },
+  {
+    id: 'm16',
+    name: 'Family Mukhwas Box',
+    category: Category.MUKHWAS,
+    price: 1349,
+    mrp: 1527,
+    weight: '1005 G',
+    isNew: true,
+    description: 'Six of our best-loved mukhwas in one big box: tangy Cranberry Mix, Chatpati Mango, sweet-crunchy Kharek Coconut Almond, Digestive Crunch, zesty Amla Ginger and light, tropical Tender Coconut Vanilla Chips. Something for everyone at the table, and plenty to share, at a special combo price. Free shipping across India.',
+    image: 'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Mukhwaas%20Collection.png',
+    images: [
+      'https://ik.imagekit.io/amieshomemade/Amie_s%20Homemade%20Mukhwaas%20Collection.png',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(9)_HGXuT3C1DV.jpg',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(27)_zAaGf6zpw.jpg',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(15)_9rgFNnNhw.jpg',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(20)_9Vt-dPhkV.jpg',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(6)_Pmm7gKkpw.jpg',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(24)_HQvaLeprU.jpg',
+    ],
+    ingredients: ['Cranberries', 'Black Grapes', 'Kismis', 'Almonds', 'Anardana Churan', 'Raw Mango', 'Kharek', 'Coconut', 'Natural Flavouring Substance', 'Black Sesame', 'White Sesame', 'Ajwain', 'Suva (Dill Seeds)', 'Saunf', 'Dhana Dal', 'Amla', 'Turmeric', 'Ginger', 'Black Pepper', 'Black Salt', 'Vanilla Extract', 'Salt', 'Sugar'],
+    prices: { '1005 G': 1349 },
+  },
 
   // --- SWEETS ---
   {

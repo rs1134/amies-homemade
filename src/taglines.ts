@@ -18,6 +18,7 @@ export const PRODUCT_TAGLINES: Record<string, string> = {
   m8: 'Naturally sweet dates and crunchy almonds. A light finish and a quick snack in one.',
   m10: 'Roasted almonds, cashews, dates, rose petals and seeds. Crunchy, rich and satisfying.',
   m9: 'Tender coconut blended with real cocoa. A rich, chocolatey crunch after meals or on the go.',
+  m16: 'Six of our best-loved mukhwas in one big box. Something for everyone, with free shipping.',
   m15: 'Two amla mukhwas in one winter combo: Amla Ginger and Amla Ginger Beet, together.',
   hw1: 'Twelve real ingredients: oats, nuts, seeds and dates. Wholesome crunch, zero added sugar.',
   sm1: 'Rich nuts and pure saffron for a glass of warm milk. A comforting treat, zero added sugar.',
