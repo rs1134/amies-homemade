@@ -467,7 +467,7 @@ export const PRODUCTS: Product[] = [
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(6).png?updatedAt=1785423409715',
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(25)_hg7AzXcrV.jpg?updatedAt=1783678133200',
       'https://ik.imagekit.io/amieshomemade/ChatGPT%20Image%20Jun%2028,%202026,%2009_58_40%20AM.png?updatedAt=1782705910617',
-      'https://ik.imagekit.io/amieshomemade/ChatGPT%20Image%20Jul%209,%202026,%2003_20_50%20PM.png',
+      'https://ik.imagekit.io/amieshomemade/Amla%20Ginger%20Mukhwaas%20Trio.png',
     ],
     ingredients: ['Kharek', 'Coconut', 'Almond', 'Natural Flavouring Substance', 'Amla', 'Ginger', 'Black Pepper', 'Black Salt', 'Vanilla Extract', 'Salt', 'Sugar'],
     prices: { '390 G': 579 },
