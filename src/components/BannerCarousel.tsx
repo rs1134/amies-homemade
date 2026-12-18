@@ -21,10 +21,10 @@ const BANNERS: Banner[] = [
     action: 'shop',
   },
   {
-    src: '/banners/banner-03.webp',
-    alt: "Everyone's reaching for this — Amie's Homemade mukhwas jars held up against a yellow background.",
-    width: 1024,
-    height: 1024,
+    src: 'https://ik.imagekit.io/amieshomemade/Everyone%20Is%20Reaching%20for%20Mukhwaas.png',
+    alt: "Everyone is reaching for mukhwas — Amie's Homemade handcrafted mukhwas jars.",
+    width: 1254,
+    height: 1254,
     action: 'mukhwas',
   },
   {
