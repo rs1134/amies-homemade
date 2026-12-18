@@ -464,7 +464,7 @@ export const PRODUCTS: Product[] = [
     images: [
       'https://ik.imagekit.io/amieshomemade/Amla%20Ginger%20Mukhwaas%20Trio.png',
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(16)_W6z44A-hJ.jpg?updatedAt=1783678133620',
-      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(6).png?updatedAt=1785423409715',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20Design%20(38).png',
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(25)_hg7AzXcrV.jpg?updatedAt=1783678133200',
       'https://ik.imagekit.io/amieshomemade/ChatGPT%20Image%20Jun%2028,%202026,%2009_58_40%20AM.png?updatedAt=1782705910617',
       'https://ik.imagekit.io/amieshomemade/Amla%20Ginger%20Mukhwaas%20Trio.png',
