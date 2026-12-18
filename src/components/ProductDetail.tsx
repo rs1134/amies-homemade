@@ -272,6 +272,9 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onAddToCart, onB
               <span className="text-2xl sm:text-3xl font-bold text-coral">MRP ₹{currentPrice}</span>
               <span className="text-sm text-gray-400 line-through">MRP ₹{originalPrice}</span>
               <span className="text-[10px] font-bold bg-[#F14E4E] text-white px-2 py-0.5 rounded-full uppercase tracking-wide">SAVE {savePct}%</span>
+              {product.id === 'm16' && (
+                <span className="text-[10px] font-extrabold bg-[#2E9E5B] text-white px-2 py-0.5 rounded-full uppercase tracking-wide animate-tag-flash">Highest Savings</span>
+              )}
             </div>
             <p className="text-xs text-[#4A3728]/50 brand-rounded mb-3">Inclusive of taxes</p>
 
