@@ -457,7 +457,7 @@ export const PRODUCTS: Product[] = [
     name: 'Mukhwas Trial Pack',
     category: Category.MUKHWAS,
     price: 637,
-    mrp: 707,
+    mrp: 757,
     weight: '390 G',
     description: 'Three of our best-loved mukhwas in one combo — the sweet-crunchy Kharek Coconut Almond, the zesty, digestive Amla Ginger, and the light, tropical Tender Coconut Vanilla Chips. A perfect way to try our range, at a special combo price.',
     image: 'https://ik.imagekit.io/amieshomemade/Amla%20Ginger%20Mukhwaas%20Trio.png',
