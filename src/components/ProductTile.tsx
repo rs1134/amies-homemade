@@ -1,17 +1,13 @@
 import { useRef, useState, type MouseEvent } from 'react';
 import { Check, ChevronDown, Star } from 'lucide-react';
 import { Product } from '../types.ts';
-import { BESTSELLER_IDS, BEST_VALUE_IDS } from './ProductCard.tsx';
+import { BESTSELLER_IDS, BEST_VALUE_IDS, NO_ADDED_SUGAR_IDS } from './ProductCard.tsx';
 import { PRODUCT_TAGLINES } from '../taglines.ts';
 
 const ikImg = (url: string, w: number) => {
   if (!url.includes('ik.imagekit.io')) return url;
   return `${url.split('?')[0]}?tr=w-${w},q-80,f-auto`;
 };
-
-// Mukhwas whose own product copy says "zero added sugar" — they get the brown
-// "No Added Sugar" pill. Add an id here only once the claim is confirmed.
-const NO_ADDED_SUGAR_IDS = new Set(['sf3', 'm12', 'm13', 'm10']);
 
 // Combo with the biggest discount: gets a green flashing "Highest Savings" tag on its card.
 const HIGHEST_SAVINGS_IDS = new Set(['m16']);

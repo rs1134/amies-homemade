@@ -5,7 +5,7 @@ import { Product, CartItem } from '../types.ts';
 import { FSSAI_LICENSE, categoryLabel } from '../constants.ts';
 import { trackMetaEvent } from '../metaTracking.ts';
 import { isVideoUrl } from '../mediaUtils.ts';
-import ProductCard, { BESTSELLER_IDS } from './ProductCard.tsx';
+import ProductCard, { BESTSELLER_IDS, NO_ADDED_SUGAR_IDS } from './ProductCard.tsx';
 
 // Resize ImageKit images on the fly so the gallery loads fast (some source
 // files are 20MB+ raw uploads). Leaves non-ImageKit URLs untouched.
@@ -284,6 +284,11 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onAddToCart, onB
               )}
             </div>
             <p className="text-xs text-[#4A3728]/50 brand-rounded mb-3">Inclusive of taxes</p>
+            {NO_ADDED_SUGAR_IDS.has(product.id) && (
+              <span className="inline-block bg-[#4A3728] text-white text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-md mb-3">
+                No Added Sugar
+              </span>
+            )}
 
             {product.lowStock && !product.outOfStock && (
               <p className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full bg-[#F04E4E]/10 border border-[#F04E4E]/25 text-[#F04E4E] text-xs font-bold brand-rounded">

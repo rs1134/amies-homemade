@@ -5,6 +5,10 @@ import { Product } from '../types.ts';
 export const BESTSELLER_IDS = new Set(['m5', 'm11', 'm4', 'sf3', 'hw1', 'sm2', 'm1']);
 // Combo pack — best worth-for-money in the range, so it gets its own badge
 // instead of (or alongside) Bestseller.
+// Mukhwas whose own product copy says "zero added sugar" — they get the brown
+// "No Added Sugar" pill. Add an id here only once the claim is confirmed.
+export const NO_ADDED_SUGAR_IDS = new Set(['sf3', 'm12', 'm13', 'm10']);
+
 export const BEST_VALUE_IDS = new Set(['m14']);
 
 const ikImg = (url: string, w: number) => {
