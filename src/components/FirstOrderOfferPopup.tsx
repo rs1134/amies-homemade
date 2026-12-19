@@ -2,7 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { X, Copy, Check } from 'lucide-react';
 
 const SEEN_KEY = 'amies_firsttime_offer_seen_v1';
+const START_KEY = 'amies_firsttime_offer_start_v1';
 const CODE = 'FIRSTTIME';
+const WINDOW_MS = 48 * 60 * 60 * 1000; // each visitor gets 48 hours from their first visit
+
+// When this visitor's 48 hours end. Started on first visit, remembered in localStorage.
+const getDeadline = (): number => {
+  try {
+    const saved = Number(localStorage.getItem(START_KEY));
+    if (saved > 0) return saved + WINDOW_MS;
+    const now = Date.now();
+    localStorage.setItem(START_KEY, String(now));
+    return now + WINDOW_MS;
+  } catch { return Date.now() + WINDOW_MS; }
+};
+const pad = (n: number) => String(n).padStart(2, '0');
 
 interface Props {
   // Don't show over the cart/checkout, or while something else is blocking the page.
@@ -15,17 +29,27 @@ interface Props {
 const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [deadline] = useState(getDeadline);
+  const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
     // "?offer=1" always shows it (handy for checking it on any device).
     let force = false;
     try { force = new URLSearchParams(window.location.search).get('offer') === '1'; } catch { /* ignore */ }
     if (!force) {
+      if (Date.now() >= deadline) return; // 48 hours are over, stop showing it
       try { if (sessionStorage.getItem(SEEN_KEY) === '1') return; } catch { /* ignore */ }
     }
     const t = setTimeout(() => setOpen(true), force ? 800 : 3000);
     return () => clearTimeout(t);
   }, []);
+
+  // Running countdown
+  useEffect(() => {
+    if (!open) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [open]);
 
   // Freeze the page behind the pop-up so it can't scroll while open.
   useEffect(() => {
@@ -46,6 +70,9 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
   };
 
   if (!open || suppressed) return null;
+
+  const left = Math.max(0, deadline - now);
+  const hh = Math.floor(left / 3600000), mm = Math.floor(left / 60000) % 60, ss = Math.floor(left / 1000) % 60;
 
   return (
     <div
@@ -69,6 +96,21 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
           <span className="block text-[2.6rem] sm:text-[3.4rem]">Take</span>
           <span className="block text-[3.6rem] sm:text-[4.8rem]">₹100 off</span>
         </h2>
+
+        <div className="mt-4" aria-live="off">
+          <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.25em] text-[#F04E4E]">Offer valid for 48 hours only</p>
+          <div className="mt-2 flex items-center justify-center gap-1.5">
+            {[[hh, 'Hrs'], [mm, 'Min'], [ss, 'Sec']].map(([v, l], i) => (
+              <React.Fragment key={l as string}>
+                {i > 0 && <span className="brand-rounded font-extrabold text-xl text-[#4A3728] -mt-3">:</span>}
+                <div className="w-14 bg-[#4A3728] text-white rounded-md py-1.5">
+                  <div className="brand-rounded font-extrabold text-2xl leading-none tabular-nums">{pad(v as number)}</div>
+                  <div className="font-inter text-[8px] uppercase tracking-widest text-white/65 mt-0.5">{l}</div>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
 
         <p className="mt-3 font-inter text-sm text-[#4A3728]/75">On orders above <b className="text-[#4A3728]">₹500</b></p>
 
