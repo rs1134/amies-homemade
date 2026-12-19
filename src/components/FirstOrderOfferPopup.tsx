@@ -7,7 +7,7 @@ const CODE = 'FIRSTTIME';
 const WINDOW_MS = 48 * 60 * 60 * 1000; // each visitor gets 48 hours from their first visit
 
 // When this visitor's 48 hours end. Started on first visit, remembered in localStorage.
-const getDeadline = (): number => {
+export const getDeadline = (): number => {
   try {
     const saved = Number(localStorage.getItem(START_KEY));
     if (saved > 0) return saved + WINDOW_MS;
@@ -16,7 +16,7 @@ const getDeadline = (): number => {
     return now + WINDOW_MS;
   } catch { return Date.now() + WINDOW_MS; }
 };
-const pad = (n: number) => String(n).padStart(2, '0');
+export const pad = (n: number) => String(n).padStart(2, '0');
 
 interface Props {
   // Don't show over the cart/checkout, or while something else is blocking the page.

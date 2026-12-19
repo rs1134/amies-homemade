@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import ChristmasBanner from './ChristmasBanner';
+import { getDeadline } from './FirstOrderOfferPopup';
 
 interface Banner {
   src: string;
@@ -8,11 +10,21 @@ interface Banner {
   height: number;
   /** Where a tap on the banner goes. */
   action: 'shop' | 'mukhwas' | 'about' | 'gifting';
+  /** Built-in slide instead of an image. */
+  custom?: 'christmas';
 }
 
 const IK = 'https://ik.imagekit.io/amieshomemade';
 // Add new creatives here (up to ~8). Self-hosted ones live in /public/banners.
-const BANNERS: Banner[] = [
+const ALL_BANNERS: Banner[] = [
+  {
+    src: 'christmas',
+    alt: "Merry Christmas from Amie's Homemade: flat ₹100 off your first order above ₹500, code FIRSTTIME, valid for 48 hours.",
+    width: 1024,
+    height: 1024,
+    action: 'shop',
+    custom: 'christmas',
+  },
   {
     src: '/banners/banner-01.webp', // cropped: no logo strip, no CTA footer
     alt: "Amie's Homemade — India's first clean-label mukhwas brand. No artificial colours, no preservatives, no artificial flavours. Discover the collection.",
@@ -35,6 +47,9 @@ const BANNERS: Banner[] = [
     action: 'mukhwas',
   },
 ];
+
+// The Christmas slide goes away once this visitor's 48-hour offer is over.
+const BANNERS = ALL_BANNERS.filter(b => b.custom !== 'christmas' || Date.now() < getDeadline());
 
 const AUTOPLAY_MS = 3000;
 
@@ -115,6 +130,7 @@ export default function BannerCarousel({ onAction }: Props) {
             aria-label={`${b.alt} (${i + 1} of ${count})`}
           >
             <div className="relative w-full flex flex-col items-center pb-9">
+              {b.custom === 'christmas' ? <ChristmasBanner /> : (
               <div className="relative w-full flex justify-center overflow-hidden">
                 {/* Desktop only: the same picture, blown up and blurred, fills the side space so square/portrait creatives don't float in empty margins. */}
                 <img
@@ -134,6 +150,7 @@ export default function BannerCarousel({ onAction }: Props) {
                   fetchPriority={i === 0 ? 'high' : undefined}
                 />
               </div>
+              )}
               <span className="brand-rounded relative -mt-7 md:-mt-8 bg-[#F14E4E] text-white text-lg sm:text-xl font-bold uppercase tracking-wide px-10 sm:px-14 py-3 sm:py-3.5 rounded-xl border-2 border-[#8F1D1D] shadow-[3px_3px_0_#8F1D1D] whitespace-nowrap">
                 Shop Now
               </span>
