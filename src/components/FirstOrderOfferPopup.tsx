@@ -115,7 +115,6 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
         <p className="mt-3 font-inter text-sm text-[#4A3728]/75">On orders above <b className="text-[#4A3728]">₹500</b></p>
 
         <p className="mt-5 font-inter text-[13px] font-semibold leading-snug text-[#4A3728]">
-          <span className="inline-block bg-[#F04E4E] text-white text-[10px] uppercase tracking-wider px-2 py-0.5 rounded mr-1.5">Important</span>
           Copy this code and paste it in the <span className="underline decoration-[#F04E4E] decoration-2 underline-offset-2">Coupon section at checkout</span>
         </p>
 
