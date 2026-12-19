@@ -56,29 +56,29 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
       aria-label="First order offer"
     >
       <div
-        className="relative w-full max-w-[19.5rem] sm:max-w-md bg-[#F9E58A] px-6 sm:px-10 pt-14 pb-6 text-center shadow-[0_24px_60px_rgba(0,0,0,0.35)] animate-in zoom-in-95 duration-300"
+        className="relative w-full max-w-[19.5rem] sm:max-w-md bg-[#FFF8EE] px-6 sm:px-10 pt-14 pb-6 text-center border-t-[6px] border-[#F04E4E] shadow-[0_24px_60px_rgba(0,0,0,0.35)] animate-in zoom-in-95 duration-300"
         onClick={e => e.stopPropagation()}
       >
-        <button onClick={close} aria-label="Close" className="absolute top-3 right-3 w-9 h-9 flex items-center justify-center text-[#1A1210] hover:scale-110 transition-transform">
+        <button onClick={close} aria-label="Close" className="absolute top-3 right-3 w-9 h-9 flex items-center justify-center text-[#4A3728] hover:scale-110 transition-transform">
           <X size={26} strokeWidth={3} />
         </button>
 
         <p className="font-inter font-medium text-[1.15rem] sm:text-2xl text-[#F04E4E]">A welcome gift for you</p>
 
-        <h2 className="mt-4 brand-rounded font-black uppercase leading-[0.95] text-[#1A1210] tracking-tight">
+        <h2 className="mt-4 brand-rounded font-black uppercase leading-[0.95] text-[#4A3728] tracking-tight">
           <span className="block text-[2.6rem] sm:text-[3.4rem]">Take</span>
           <span className="block text-[3.6rem] sm:text-[4.8rem]">₹100 off</span>
         </h2>
 
-        <p className="mt-3 font-inter text-sm text-[#1A1210]/75">On orders above <b className="text-[#1A1210]">₹500</b></p>
+        <p className="mt-3 font-inter text-sm text-[#4A3728]/75">On orders above <b className="text-[#4A3728]">₹500</b></p>
 
         <button
           onClick={copy}
           aria-label={`Copy coupon code ${CODE}`}
-          className="mt-5 w-full flex items-center justify-between border-2 border-dashed border-[#1A1210]/60 px-4 py-2.5 hover:bg-[#1A1210]/5 transition-colors"
+          className="mt-5 w-full flex items-center justify-between border-2 border-dashed border-[#4A3728]/60 px-4 py-2.5 hover:bg-[#4A3728]/5 transition-colors"
         >
-          <span className="font-inter text-[10px] font-semibold uppercase tracking-[0.22em] text-[#1A1210]/60">Code</span>
-          <span className="brand-rounded font-extrabold text-xl tracking-[0.18em] text-[#1A1210]">{CODE}</span>
+          <span className="font-inter text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4A3728]/60">Code</span>
+          <span className="brand-rounded font-extrabold text-xl tracking-[0.18em] text-[#4A3728]">{CODE}</span>
           <span className={`flex items-center gap-1 font-inter text-[11px] font-bold uppercase tracking-wider ${copied ? 'text-[#1E7A45]' : 'text-[#F04E4E]'}`}>
             {copied ? <><Check size={14} /> Copied</> : <><Copy size={14} /> Copy</>}
           </span>
@@ -86,13 +86,13 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
 
         <button
           onClick={() => { close(); onShop(); }}
-          className="mt-3 w-full bg-[#1A1210] text-white font-inter font-medium text-base sm:text-lg py-3.5 rounded-md hover:bg-black active:scale-[0.98] transition"
+          className="mt-3 w-full bg-[#4A3728] text-white font-inter font-medium text-base sm:text-lg py-3.5 rounded-md hover:bg-[#3a2b1f] active:scale-[0.98] transition"
         >
           Redeem Now →
         </button>
 
-        <p className="mt-6 font-inter text-[10px] text-[#1A1210]/60">Apply the code at checkout. Can be combined with all other discounts.</p>
-        <button onClick={close} className="mt-1 font-inter text-[11px] text-[#1A1210]/60 underline underline-offset-2">No thanks</button>
+        <p className="mt-6 font-inter text-[10px] text-[#4A3728]/60">Apply the code at checkout. Can be combined with all other discounts.</p>
+        <button onClick={close} className="mt-1 font-inter text-[11px] text-[#4A3728]/60 underline underline-offset-2">No thanks</button>
       </div>
     </div>
   );
