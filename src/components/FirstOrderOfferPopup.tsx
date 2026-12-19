@@ -63,7 +63,7 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
           <X size={26} strokeWidth={3} />
         </button>
 
-        <p className="font-inter font-medium text-[1.15rem] sm:text-2xl text-[#F04E4E]">Your first order, made sweeter</p>
+        <p className="font-inter font-medium text-[1.15rem] sm:text-2xl text-[#F04E4E]">A welcome gift for you</p>
 
         <h2 className="mt-4 brand-rounded font-black uppercase leading-[0.95] text-[#1A1210] tracking-tight">
           <span className="block text-[2.6rem] sm:text-[3.4rem]">Take</span>
