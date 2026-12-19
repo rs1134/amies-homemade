@@ -49,7 +49,10 @@ const ALL_BANNERS: Banner[] = [
 ];
 
 // The Christmas slide goes away once this visitor's 48-hour offer is over.
-const BANNERS = ALL_BANNERS.filter(b => b.custom !== 'christmas' || Date.now() < getDeadline());
+// TEMPORARY: only the first slide is shown. Set to false to bring the other banners back.
+const SHOW_ONLY_FIRST = true;
+const ACTIVE = ALL_BANNERS.filter(b => b.custom !== 'christmas' || Date.now() < getDeadline());
+const BANNERS = SHOW_ONLY_FIRST ? ACTIVE.slice(0, 1) : ACTIVE;
 
 const AUTOPLAY_MS = 3000;
 
