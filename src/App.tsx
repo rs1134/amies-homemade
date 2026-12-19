@@ -30,6 +30,7 @@ import BlogPostView from './components/BlogPostView.tsx';
 import FAQView from './components/FAQView.tsx';
 import { TermsPage, PrivacyPolicyPage, RefundPolicyPage, CancellationPolicyPage } from './components/PolicyPages.tsx';
 import { getPostBySlug } from './blogs.ts';
+import { getFrequentlyBought } from './frequentlyBought.ts';
 import { Sparkles, ArrowRight, MessageCircle, CheckCircle, Users, Mail } from 'lucide-react';
 import { ChatBubble, Crate } from './components/HandIcons.tsx';
 
@@ -1048,20 +1049,9 @@ const App: React.FC = () => {
   const renderPage = () => {
     // Full-page product view takes priority whenever a product is selected.
     if (selectedProduct) {
-      const sameCategory = PRODUCTS.filter(p =>
-        p.id !== selectedProduct.id &&
-        isProductVisible(p) &&
-        p.category === selectedProduct.category
-      );
-      // Everyday Mukhwas Trio: surface both gift hampers alongside other
-      // mukhwas, since customers browsing the trio are a natural fit for
-      // gifting upsells too.
-      const related = selectedProduct.id === 'm14'
-        ? [
-            ...PRODUCTS.filter(p => (p.id === 'g4' || p.id === 'g5') && isProductVisible(p)),
-            ...sameCategory,
-          ].slice(0, 4)
-        : sameCategory.slice(0, 4);
+      // "Frequently Bought Together": hand-picked pairings (see frequentlyBought.ts).
+      // Cart items stay listed (their card turns into a quantity stepper) so the row doesn't reshuffle on every add.
+      const related = getFrequentlyBought(selectedProduct, PRODUCTS);
       return (
         <ProductDetail
           product={selectedProduct}
