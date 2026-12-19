@@ -114,14 +114,10 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
 
         <p className="mt-3 font-inter text-sm text-[#4A3728]/75">On orders above <b className="text-[#4A3728]">₹500</b></p>
 
-        <p className="mt-5 font-inter text-[13px] font-semibold leading-snug text-[#4A3728]">
-          Copy this code and paste it in the <span className="underline decoration-[#F04E4E] decoration-2 underline-offset-2">Coupon section at checkout</span>
-        </p>
-
         <button
           onClick={copy}
           aria-label={`Copy coupon code ${CODE}`}
-          className="mt-2.5 w-full flex items-center justify-between border-2 border-dashed border-[#4A3728]/60 px-4 py-2.5 hover:bg-[#4A3728]/5 transition-colors"
+          className="mt-5 w-full flex items-center justify-between border-2 border-dashed border-[#4A3728]/60 px-4 py-2.5 hover:bg-[#4A3728]/5 transition-colors"
         >
           <span className="font-inter text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4A3728]/60">Code</span>
           <span className="brand-rounded font-extrabold text-xl tracking-[0.18em] text-[#4A3728]">{CODE}</span>
