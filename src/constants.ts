@@ -838,6 +838,7 @@ export const PRODUCTS: Product[] = [
     ],
     ingredients: ['Amla', 'Ginger', 'Beet', 'Salt', 'Sugar', 'Black Pepper', 'Black Salt'],
     prices: { '200 G': 299 },
+    rating: 4.5, reviewCount: 15,
   },
   {
     id: 'hw1',
