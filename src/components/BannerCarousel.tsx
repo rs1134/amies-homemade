@@ -19,7 +19,7 @@ const IK = 'https://ik.imagekit.io/amieshomemade';
 const ALL_BANNERS: Banner[] = [
   {
     src: 'christmas',
-    alt: "Merry Christmas from Amie's Homemade: flat ₹100 off your first order above ₹500, code FIRSTTIME, valid for 48 hours.",
+    alt: "Merry Christmas from Amie's Homemade: flat ₹100 off your first order above ₹500, code FIRSTTIME, valid for 72 hours.",
     width: 1024,
     height: 1024,
     action: 'shop',
@@ -48,7 +48,7 @@ const ALL_BANNERS: Banner[] = [
   },
 ];
 
-// The Christmas slide goes away once this visitor's 48-hour offer is over.
+// The Christmas slide goes away once this visitor's 72-hour offer is over.
 // TEMPORARY: only the first slide is shown. Set to false to bring the other banners back.
 const SHOW_ONLY_FIRST = true;
 const ACTIVE = ALL_BANNERS.filter(b => b.custom !== 'christmas' || Date.now() < getDeadline());
