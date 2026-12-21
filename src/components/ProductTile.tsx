@@ -95,7 +95,7 @@ export default function ProductTile({ product, href, badge, hideBestseller, onOp
               Out of stock
             </span>
           )}
-          {!product.isNew && product.rating ? (
+          {product.rating ? (
             <span className="absolute bottom-3 left-3 flex items-center gap-1 bg-white/95 text-[#4A3728] text-xs font-bold px-2 py-1 rounded-lg shadow-sm">
               <Star size={13} className="fill-[#F5A623] text-[#F5A623]" />
               {product.rating}

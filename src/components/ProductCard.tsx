@@ -196,7 +196,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onOpen,
           <span className="text-[10px] font-bold bg-[#F14E4E] text-white px-1.5 py-0.5 rounded-full uppercase tracking-wide">SAVE {savePct}%</span>
         </div>
 
-        {!product.isNew && product.rating && product.reviewCount && (
+        {product.rating && product.reviewCount && (
           <div className="flex items-center gap-1 mb-2">
             <div className="flex">{renderStars(product.rating)}</div>
             <span className="text-[10px] text-gray-500">{product.reviewCount} reviews</span>
