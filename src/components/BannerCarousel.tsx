@@ -12,6 +12,8 @@ interface Banner {
   action: 'shop' | 'mukhwas' | 'about' | 'gifting';
   /** Built-in slide instead of an image. */
   custom?: 'christmas';
+  /** TEMPORARY: not shown. Remove to bring the banner back. */
+  hidden?: boolean;
 }
 
 const IK = 'https://ik.imagekit.io/amieshomemade';
@@ -34,6 +36,7 @@ const ALL_BANNERS: Banner[] = [
   },
   {
     src: 'https://ik.imagekit.io/amieshomemade/Everyone%20Is%20Reaching%20for%20Mukhwaas.png',
+    hidden: true,
     alt: "Everyone is reaching for mukhwas — Amie's Homemade handcrafted mukhwas jars.",
     width: 1254,
     height: 1254,
@@ -41,6 +44,7 @@ const ALL_BANNERS: Banner[] = [
   },
   {
     src: '/banners/banner-04.webp',
+    hidden: true,
     alt: "Amie's Homemade mukhwas jars on an escalator: no added preservatives, no artificial colours, no artificial flavours.",
     width: 1024,
     height: 1024,
@@ -48,11 +52,8 @@ const ALL_BANNERS: Banner[] = [
   },
 ];
 
-// The Christmas slide goes away once this visitor's 72-hour offer is over.
-// TEMPORARY: only the first slide is shown. Set to false to bring the other banners back.
-const SHOW_ONLY_FIRST = true;
-const ACTIVE = ALL_BANNERS.filter(b => b.custom !== 'christmas' || Date.now() < getDeadline());
-const BANNERS = SHOW_ONLY_FIRST ? ACTIVE.slice(0, 1) : ACTIVE;
+// The Christmas slide goes away once this visitor's offer is over; `hidden` ones are switched off for now.
+const BANNERS = ALL_BANNERS.filter(b => !b.hidden && (b.custom !== 'christmas' || Date.now() < getDeadline()));
 
 const AUTOPLAY_MS = 3000;
 
