@@ -1,6 +1,6 @@
 import { neon } from '@neondatabase/serverless';
 
-// Runs once a day (see vercel.json crons — Vercel's free Hobby plan caps
+// Runs once a day at 12:00 PM IST (06:30 UTC; see vercel.json crons — Vercel's free Hobby plan caps
 // cron frequency at once/day; on Pro this could run every 15-30 min
 // instead for a same-hour reminder). Finds carts that have sat untouched
 // for 2+ hours with no reminder sent yet, emails a "you left something in

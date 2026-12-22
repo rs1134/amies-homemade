@@ -35,7 +35,7 @@
   "crons": [
     {
       "path": "/api/cron/send-abandoned-cart-reminders",
-      "schedule": "30 12 * * *"
+      "schedule": "30 6 * * *"
     }
   ]
 }
