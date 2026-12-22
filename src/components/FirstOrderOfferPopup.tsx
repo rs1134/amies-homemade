@@ -4,9 +4,9 @@ import { X, Copy, Check } from 'lucide-react';
 const SEEN_KEY = 'amies_firsttime_offer_seen_v1';
 const START_KEY = 'amies_firsttime_offer_start_v1';
 const CODE = 'FIRSTTIME';
-const WINDOW_MS = 72 * 60 * 60 * 1000; // each visitor gets 72 hours (48 + 24 extension) from their first visit
+const WINDOW_MS = 96 * 60 * 60 * 1000; // each visitor gets 96 hours (48 + two 24-hour extensions) from their first visit
 
-// When this visitor's 72 hours end. Started on first visit, remembered in localStorage.
+// When this visitor's 96 hours end. Started on first visit, remembered in localStorage.
 export const getDeadline = (): number => {
   try {
     const saved = Number(localStorage.getItem(START_KEY));
@@ -37,7 +37,7 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
     let force = false;
     try { force = new URLSearchParams(window.location.search).get('offer') === '1'; } catch { /* ignore */ }
     if (!force) {
-      if (Date.now() >= deadline) return; // 72 hours are over, stop showing it
+      if (Date.now() >= deadline) return; // 96 hours are over, stop showing it
       try { if (sessionStorage.getItem(SEEN_KEY) === '1') return; } catch { /* ignore */ }
     }
     const t = setTimeout(() => setOpen(true), force ? 800 : 3000);
@@ -130,7 +130,7 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
         <span className="inline-block mt-2 bg-[#165B33] text-[#F6C94C] font-script text-lg px-3 py-0.5 rounded-md rotate-[-3deg] shadow">Ho Ho Ho!</span>
 
         <div className="mt-4" aria-live="off">
-          <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.25em] text-[#C8102E]">Offer valid for 72 hours only</p>
+          <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.25em] text-[#C8102E]">Offer valid for 96 hours only</p>
           <div className="mt-2 flex items-center justify-center gap-1.5">
             {[[hh, 'Hrs'], [mm, 'Min'], [ss, 'Sec']].map(([v, l], i) => (
               <React.Fragment key={l as string}>

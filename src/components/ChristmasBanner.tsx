@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getDeadline, pad } from './FirstOrderOfferPopup';
 
-// Christmas offer slide for the home carousel (same offer + 72-hour timer as the pop-up).
+// Christmas offer slide for the home carousel (same offer + 96-hour timer as the pop-up).
 export default function ChristmasBanner() {
   const [deadline] = useState(getDeadline);
   const [now, setNow] = useState(Date.now());
@@ -56,7 +56,7 @@ export default function ChristmasBanner() {
         </div>
 
         <div className="mt-3">
-          <p className="font-inter text-[10px] md:text-xs font-semibold uppercase tracking-[0.25em] text-white/85">Valid for 72 hours only</p>
+          <p className="font-inter text-[10px] md:text-xs font-semibold uppercase tracking-[0.25em] text-white/85">Valid for 96 hours only</p>
           <div className="mt-1.5 flex items-center justify-center gap-1.5">
             {[[hh, 'Hrs'], [mm, 'Min'], [ss, 'Sec']].map(([v, l], i) => (
               <React.Fragment key={l as string}>

@@ -21,7 +21,7 @@ const IK = 'https://ik.imagekit.io/amieshomemade';
 const ALL_BANNERS: Banner[] = [
   {
     src: 'christmas',
-    alt: "Merry Christmas from Amie's Homemade: flat ₹100 off your first order above ₹500, code FIRSTTIME, valid for 72 hours.",
+    alt: "Merry Christmas from Amie's Homemade: flat ₹100 off your first order above ₹500, code FIRSTTIME, valid for 96 hours.",
     width: 1024,
     height: 1024,
     action: 'shop',
