@@ -41,7 +41,7 @@ export default function ChristmasBanner() {
         <p className="font-script text-[#F6C94C] text-4xl sm:text-5xl md:text-6xl -rotate-2 leading-none">Merry Christmas!</p>
         <p className="mt-2 font-inter text-[10px] sm:text-xs uppercase tracking-[0.3em] text-white/80 font-semibold">A gift from Amie's</p>
         <h2 className="mt-3 brand-rounded font-black uppercase leading-[0.95] text-[#FFF8EE] tracking-tight">
-          <span className="block text-4xl sm:text-5xl md:text-6xl">Take</span>
+          <span className="block text-4xl sm:text-5xl md:text-6xl">Get</span>
           <span className="block text-6xl sm:text-7xl md:text-8xl">₹100 <span className="text-[#F6C94C]">off</span></span>
         </h2>
         <svg className="mx-auto -mt-1 w-48 md:w-64" viewBox="0 0 200 14" aria-hidden="true">

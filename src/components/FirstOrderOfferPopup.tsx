@@ -109,7 +109,7 @@ const FirstOrderOfferPopup: React.FC<Props> = ({ suppressed, onShop }) => {
         <p className="mt-1 font-inter text-[11px] uppercase tracking-[0.3em] text-[#165B33] font-semibold">A gift from Amie's</p>
 
         <h2 className="relative mt-4 brand-rounded font-black uppercase leading-[0.95] text-[#4A3728] tracking-tight">
-          <span className="block text-[2.6rem] sm:text-[3.4rem]">Take</span>
+          <span className="block text-[2.6rem] sm:text-[3.4rem]">Get</span>
           <span className="block text-[3.6rem] sm:text-[4.8rem]">₹100 <span className="text-[#C8102E]">off</span></span>
         </h2>
         {/* marker scribble underline */}
