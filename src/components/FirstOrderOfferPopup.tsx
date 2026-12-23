@@ -4,7 +4,7 @@ import { X, Copy, Check } from 'lucide-react';
 const SEEN_KEY = 'amies_firsttime_offer_seen_v1';
 const CODE = 'FIRSTTIME';
 // One fixed end time for everyone. Change this to restart or extend the offer.
-const OFFER_ENDS = Date.parse('2026-12-23T17:45:00+05:30');
+const OFFER_ENDS = Date.parse('2026-12-26T18:15:00+05:30');
 export const getDeadline = (): number => OFFER_ENDS;
 export const pad = (n: number) => String(n).padStart(2, '0');
 
