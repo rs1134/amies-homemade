@@ -1436,16 +1436,16 @@ const App: React.FC = () => {
               <div className="relative mx-auto w-full max-w-md lg:max-w-none order-1">
                 <div className="relative rounded-[1.75rem] overflow-hidden shadow-[0_40px_80px_-25px_rgba(74,55,40,0.45)] ring-1 ring-white/60">
                   <img
-                    src="https://ik.imagekit.io/amieshomemade/IMG_1753%202.HEIC?tr=w-1000,q-80,f-auto"
-                    srcSet="https://ik.imagekit.io/amieshomemade/IMG_1753%202.HEIC?tr=w-600,q-80,f-auto 600w, https://ik.imagekit.io/amieshomemade/IMG_1753%202.HEIC?tr=w-1000,q-80,f-auto 1000w"
+                    src="https://ik.imagekit.io/amieshomemade/067A4315-1.jpg?tr=w-1200,q-80,f-auto"
+                    srcSet="https://ik.imagekit.io/amieshomemade/067A4315-1.jpg?tr=w-600,q-80,f-auto 600w, https://ik.imagekit.io/amieshomemade/067A4315-1.jpg?tr=w-1200,q-80,f-auto 1200w, https://ik.imagekit.io/amieshomemade/067A4315-1.jpg?tr=w-1600,q-80,f-auto 1600w"
                     sizes="(max-width: 1024px) 90vw, 44vw"
-                    alt="Ami Shah, founder of Amie's Homemade, holding a jar of her mukhwas in a store"
+                    alt="Ami Shah with Amie's Homemade mukhwas and treats"
                     className="w-full h-auto block"
                     loading="lazy"
                     decoding="async"
                   />
-                  {/* Founder badge — bottom left of photo, styled like a handwritten kitchen label */}
-                  <div className="absolute bottom-4 left-4 rotate-[-2deg]">
+                  {/* Founder badge — top left so it does not cover the products */}
+                  <div className="absolute top-4 left-4 rotate-[-2deg]">
                     <div
                       className="flex items-center gap-3 rounded-lg pl-2.5 pr-4 py-2 shadow-xl ring-1 ring-[#4A3728]/10"
                       style={{ background: 'linear-gradient(135deg, #FFF9EE 0%, #FBEFD9 100%)' }}
@@ -1462,16 +1462,6 @@ const App: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                </div>
-                {/* Tilted candid inset */}
-                <div className="hidden sm:block absolute -bottom-6 -right-3 lg:-right-7 w-[38%] rounded-xl overflow-hidden shadow-2xl ring-[6px] ring-[#FFF8EE] rotate-[4deg]">
-                  <img
-                    src="https://ik.imagekit.io/amieshomemade/067A4315-1.jpg?tr=w-560,q-80,f-auto"
-                    alt="Ami Shah with Amie's Homemade mukhwas and treats"
-                    className="w-full h-auto block"
-                    loading="lazy"
-                    decoding="async"
-                  />
                 </div>
               </div>
 
