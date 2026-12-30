@@ -128,6 +128,7 @@ const PAGES: PageEntry[] = [
 const HIDDEN_PAGE_PATHS = new Set<string>();
 if (HIDDEN_CATEGORIES.includes(Category.SWEETS)) HIDDEN_PAGE_PATHS.add('shop/traditional-sweets');
 if (HIDDEN_CATEGORIES.includes(Category.SNACKS)) HIDDEN_PAGE_PATHS.add('shop/gujarati-snacks');
+if (HIDDEN_CATEGORIES.includes(Category.WELLNESS)) HIDDEN_PAGE_PATHS.add('shop/health-wellness');
 
 for (const page of PAGES.filter(p => !HIDDEN_PAGE_PATHS.has(p.path))) {
   let html = template;

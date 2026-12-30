@@ -69,7 +69,7 @@ const SCATTER: { C: React.FC<IconProps>; cls: string; delay: string }[] = [
 // Variety names for the kinetic marquee.
 const VARIETIES = [
   'Amla Ginger', 'Kharek Coconut Almond', 'Chatpati Mango', 'Cranberry Mix',
-  'Dryfruit & Seeds', 'Tender Coconut Chips', 'Homemade Granola', 'Chai Masala',
+  'Dryfruit & Seeds', 'Tender Coconut Chips', 
   'Digestive Crunch', 'Date & Almond', 'Black Grape & Til Goli', 'Ginger Chaat',
 ];
 

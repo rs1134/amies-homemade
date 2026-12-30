@@ -208,7 +208,8 @@ const getCategoryFromPath = (path: string): Category | 'All' => {
   if (path === '/gifting' || path.startsWith('/gifting/')) return Category.GIFTING;
   const m = path.match(/^\/shop\/([^/]+)$/);
   if (!m) return 'All';
-  return SLUG_TO_CATEGORY[m[1]] ?? 'All';
+  const cat = SLUG_TO_CATEGORY[m[1]] ?? 'All';
+  return cat !== 'All' && !isCategoryVisible(cat) ? 'All' : cat;
 };
 
 const getAreaFromPath = (path: string): string => {

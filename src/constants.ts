@@ -12,7 +12,8 @@ import { Product, Category } from './types';
 // they come straight back — no rebuild needed. Before relaunch, give each
 // snack/sweet its new photos + (if different) a `shelfLife` value, since the
 // product page defaults to "6 months" best-before.
-export const HIDDEN_CATEGORIES: Category[] = [Category.SNACKS, Category.SWEETS];
+// Health & Wellness is parked for now too: remove Category.WELLNESS to restore it.
+export const HIDDEN_CATEGORIES: Category[] = [Category.SNACKS, Category.SWEETS, Category.WELLNESS];
 export const HIDDEN_PRODUCT_IDS: string[] = ['s13', 's14', 'hw2', 'g1', 'g2', 'g3', 'g5']; // Peri-Peri Makhana, Dry Fruit Makhana, Masala Protein Beans Mix; legacy hampers (replaced by Trio of Traditions & The Gourmet Discovery); Gourmet Discovery pulled from the collection for the Diwali hamper relaunch
 
 export const isProductVisible = (p: Product): boolean =>
