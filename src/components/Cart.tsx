@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Minus, Plus, Trash2, ArrowRight, ShoppingCart, Tag, CheckCircle } from 'lucide-react';
+import { X, Minus, Plus, Trash2, ArrowRight, ShoppingCart, Tag, CheckCircle, Truck } from 'lucide-react';
 import { CartItem } from '../types.ts';
 
 const COUPON_CODE = 'Thanks10';
@@ -141,26 +141,27 @@ const Cart: React.FC<CartProps> = ({ isOpen, onClose, items, onUpdateQuantity, o
                 Shown regardless of which fee tier the order is actually in;
                 the weight-based ₹60 rate is internal pricing logic, not
                 something surfaced to the customer. */}
-            {orderTotal >= FREE_SHIPPING_THRESHOLD ? (
-              <div className="flex items-center gap-2.5 bg-green-50 border border-green-200 rounded-xl sm:rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3">
-                <CheckCircle size={16} className="text-green-600 flex-shrink-0" />
-                <p className="text-sm font-bold brand-rounded text-green-800">
-                  Yay! You've unlocked <span className="font-black">FREE pan-India shipping</span> 🎉
-                </p>
-              </div>
-            ) : (
-              <div className="bg-green-50 border border-green-200 rounded-xl sm:rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3">
-                <p className="text-sm font-bold brand-rounded text-green-800 mb-1.5 sm:mb-2">
-                  🚚 Add <span className="font-black">₹{FREE_SHIPPING_THRESHOLD - orderTotal}</span> more for <span className="font-black">FREE shipping pan-India</span> 🎉
-                </p>
-                <div className="h-1.5 sm:h-2 bg-white rounded-full overflow-hidden border border-green-200">
-                  <div
-                    className="h-full bg-green-500 rounded-full transition-all duration-500"
-                    style={{ width: `${Math.min(100, Math.round((orderTotal / FREE_SHIPPING_THRESHOLD) * 100))}%` }}
-                  />
+            <div className="rounded-xl sm:rounded-2xl border border-[#4A3728]/10 bg-[#FFF8EE] px-3.5 sm:px-4 py-3 sm:py-3.5">
+              <div className="flex items-center gap-3">
+                <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${orderTotal >= FREE_SHIPPING_THRESHOLD ? 'bg-green-600 text-white' : 'bg-white text-green-700 border border-green-600/20'}`}>
+                  {orderTotal >= FREE_SHIPPING_THRESHOLD ? <CheckCircle size={18} /> : <Truck size={18} />}
+                </div>
+                <div className="min-w-0 brand-rounded">
+                  <p className="text-sm font-bold leading-snug text-[#4A3728]">
+                    {orderTotal >= FREE_SHIPPING_THRESHOLD
+                      ? 'You get free shipping'
+                      : <>Add <span className="text-green-700">₹{FREE_SHIPPING_THRESHOLD - orderTotal}</span> more for free shipping</>}
+                  </p>
+                  <p className="text-[11px] leading-snug text-[#4A3728]/60 mt-0.5">Pan-India, on orders of ₹{FREE_SHIPPING_THRESHOLD} and above</p>
                 </div>
               </div>
-            )}
+              <div className="mt-2.5 h-1.5 rounded-full bg-[#4A3728]/10 overflow-hidden">
+                <div
+                  className="h-full bg-green-600 rounded-full transition-all duration-500"
+                  style={{ width: `${Math.min(100, Math.round((orderTotal / FREE_SHIPPING_THRESHOLD) * 100))}%` }}
+                />
+              </div>
+            </div>
 
             {/* Coupon input removed: the FIRSTTIME code is applied at the Shopflo checkout. */}
 
