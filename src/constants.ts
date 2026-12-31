@@ -242,8 +242,8 @@ export const PRODUCTS: Product[] = [
     id: 'm11',
     name: 'Amla Ginger Beet',
     category: Category.MUKHWAS,
-    price: 195,
-    mrp: 217,
+    price: 180,
+    mrp: 198,
     weight: '100 G',
     description: 'Bold, zesty, and naturally sweet, this premium traditional mukhwas blends three wholesome ingredients into a delicious snack. Rich in fibre, it adds the perfect finishing touch to every meal while making healthy eating more enjoyable.',
     image: 'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(21)_rjiVJVPS3.jpg',
@@ -257,7 +257,7 @@ export const PRODUCTS: Product[] = [
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(21)_rjiVJVPS3.jpg',
     ],
     ingredients: ['Amla', 'Beet', 'Ginger', 'Salt', 'Sugar', 'Black Pepper', 'Black Salt'],
-    prices: { '100 G': 195 },
+    prices: { '100 G': 180 },
     rating: 4.5, reviewCount: 38
   },
   {
