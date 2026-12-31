@@ -285,7 +285,8 @@ export const PRODUCTS: Product[] = [
     id: 'm3',
     name: 'Black Grape & Til Goli',
     category: Category.MUKHWAS,
-    price: 264,
+    price: 295,
+    mrp: 328,
     weight: '200 G',
     description: 'Rooted in tradition, this unique blend of black grapes, black sesame, and anardana delivers a delicious balance of sweet, tangy, and nutty flavours. A wholesome mukhwas that makes every meal end on a satisfying note.',
     image: 'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(2)_e5mmhtnnT-.jpg',
@@ -299,7 +300,7 @@ export const PRODUCTS: Product[] = [
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(2)_e5mmhtnnT-.jpg',
     ],
     ingredients: ['Black Grapes', 'Black Sesame Seeds', 'Homemade Anardana Churan'],
-    prices: { '200 G': 264 },
+    prices: { '200 G': 295 },
     rating: 4.5, reviewCount: 39
   },
   {
