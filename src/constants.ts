@@ -221,7 +221,8 @@ export const PRODUCTS: Product[] = [
     outOfStock: true,
     name: 'Chatpati Mango',
     category: Category.MUKHWAS,
-    price: 264,
+    price: 295,
+    mrp: 328,
     weight: '200 G',
     description: 'Raw mango and anardana come together in this bold, chatpata mukhwas. Combining the tang of raw mango with the zesty kick of traditional churan, it delivers a refreshing, mouth-watering finish to every meal—packed with classic flavour, without the guilt.',
     image: 'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(27)_zAaGf6zpw.jpg',
@@ -235,7 +236,7 @@ export const PRODUCTS: Product[] = [
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(27)_zAaGf6zpw.jpg',
     ],
     ingredients: ['Raw Mango', 'Homemade Anardana Churan'],
-    prices: { '200 G': 264 },
+    prices: { '200 G': 295 },
     rating: 5, reviewCount: 64
   },
   {
