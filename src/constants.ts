@@ -330,7 +330,8 @@ export const PRODUCTS: Product[] = [
     id: 'sf3',
     name: 'Kharek Coconut Almond',
     category: Category.MUKHWAS,
-    price: 299,
+    price: 335,
+    mrp: 372,
     weight: '180 G',
     description: 'Rooted in Gujarati tradition, this premium blend combines sun-dried kharek, toasted coconut flakes, and whole almonds for the perfect balance of sweetness and crunch. Naturally sweetened with zero added sugar, it\'s a wholesome mukhwas crafted for a satisfying finish to every meal.',
     image: 'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(15)_9rgFNnNhw.jpg',
@@ -344,7 +345,7 @@ export const PRODUCTS: Product[] = [
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(15)_9rgFNnNhw.jpg',
     ],
     ingredients: ['Kharek', 'Coconut', 'Almond', 'Lovely'],
-    prices: { '180 G': 299 },
+    prices: { '180 G': 335 },
     rating: 5, reviewCount: 52
   },
   {
@@ -415,8 +416,8 @@ export const PRODUCTS: Product[] = [
     id: 'm10',
     name: 'Dryfruit and Seeds',
     category: Category.MUKHWAS,
-    price: 299,
-    mrp: 329,
+    price: 335,
+    mrp: 372,
     weight: '190 G',
     description: 'More than just a mukhwas, this premium blend combines roasted almonds, cashews, dates, rose petals, and wholesome seeds for the perfect balance of crunch and natural sweetness. Rich, satisfying, and crafted to keep you energized throughout the day.',
     image: 'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(36)_aAxJbrDew.jpg',
@@ -430,7 +431,7 @@ export const PRODUCTS: Product[] = [
       'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(36)_aAxJbrDew.jpg',
     ],
     ingredients: ['Almond', 'Cashews', 'Dry Dates', 'Coconut', 'Pumpkin Seeds', 'Sunflower Seeds', 'Saunf', 'Dhana Dal', 'Rose Petals', 'Lovely'],
-    prices: { '190 G': 299 },
+    prices: { '190 G': 335 },
     rating: 4.5, reviewCount: 56
   },
   {
