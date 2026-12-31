@@ -218,6 +218,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'm2',
+    outOfStock: true,
     name: 'Chatpati Mango',
     category: Category.MUKHWAS,
     price: 264,
