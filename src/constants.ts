@@ -309,7 +309,7 @@ export const PRODUCTS: Product[] = [
     name: 'Amla Ginger',
     category: Category.MUKHWAS,
     price: 180,
-    mrp: 200,
+    mrp: 198,
     weight: '100 G',
     description: 'Inspired by traditional Indian home remedies, our Amla Ginger mukhwas is a light, functional blend designed to refresh your taste and aid digestion naturally.',
     image: 'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(6)_Pmm7gKkpw.jpg',
