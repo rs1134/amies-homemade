@@ -1496,25 +1496,11 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen pt-10">
-      {/* Top scrolling announcement banner — Cinnamon Kitchen style (serif + pipes), Amie's coral */}
-      <div className="fixed top-0 left-0 right-0 z-[60] w-full overflow-hidden" style={{ height: '40px', background: '#F04E4E', transform: 'translateZ(0)', WebkitTransform: 'translateZ(0)', willChange: 'transform' }}>
-        <div className="h-full flex items-center">
-          <div className="flex animate-marquee-left whitespace-nowrap">
-            {[0, 1].map(i => (
-              <div
-                key={i}
-                className="flex items-center shrink-0 text-white text-[13px] sm:text-[14px] font-normal whitespace-nowrap"
-                style={{ fontFamily: 'Georgia, "Times New Roman", serif', letterSpacing: '0.01em' }}
-                aria-hidden={i === 1}
-              >
-                <span className="px-10">✦ Up to 20% OFF on all products</span>
-                <span className="text-white/50">|</span>
-                <span className="px-10">Free Pan India Shipping Above ₹999</span>
-                <span className="text-white/50">|</span>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Top announcement bar: one static line in Amie's coral */}
+      <div className="fixed top-0 left-0 right-0 z-[60] w-full flex items-center justify-center px-3" style={{ height: '40px', background: '#F04E4E', transform: 'translateZ(0)', WebkitTransform: 'translateZ(0)' }}>
+        <p className="text-white text-[12px] sm:text-[14px] font-medium tracking-wide text-center whitespace-nowrap">
+          No artificial colours, flavours or preservatives
+        </p>
       </div>
       <Navbar
         cartCount={cartCount}
