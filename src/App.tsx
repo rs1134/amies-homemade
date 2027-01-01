@@ -36,10 +36,10 @@ import { ChatBubble, Crate } from './components/HandIcons.tsx';
 
 const PAGE_SEO: Record<string, { title: string; description: string; canonical: string; ogTitle: string; ogDescription: string }> = {
   home: {
-    title: "Amie's Homemade | Mukhwas & Homemade Delights in Ahmedabad",
+    title: "India's First Clean Label Mukhwas Brand | Amie's Homemade",
     description: "India's first clean-label mukhwas brand. Handcrafted in small batches with real ingredients, no preservatives, no artificial colours. Order online.",
     canonical: "https://amieshomemade.com",
-    ogTitle: "Buy Homemade Mukhwas Online | Amie's Homemade",
+    ogTitle: "India's First Clean Label Mukhwas Brand | Amie's Homemade",
     ogDescription: "Handmade mukhwas in small batches: Cranberry Mix, Chatpati Mango, Kharek Coconut Almond, Amla Ginger & more. No preservatives. Delivered across India.",
   },
   shop: {
