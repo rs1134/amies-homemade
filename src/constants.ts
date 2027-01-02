@@ -436,28 +436,6 @@ export const PRODUCTS: Product[] = [
     rating: 4.5, reviewCount: 56
   },
   {
-    id: 'm9',
-    name: 'Tender Coconut Chocolate Chips',
-    category: Category.MUKHWAS,
-    price: 180,
-    mrp: 199,
-    weight: '110 G',
-    description: 'Handpicked from Kerala\'s sun-drenched groves, our tender coconuts are blended with real cocoa for a rich, chocolatey crunch. High in fibre and naturally satisfying, it\'s the perfect post-meal treat or an energizing snack on the go.',
-    image: 'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(30)_lviUwnaufS.jpg',
-    images: [
-      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(30)_lviUwnaufS.jpg',
-      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(5).png',
-      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(32)_fsQVa3jys.jpg',
-      'https://ik.imagekit.io/amieshomemade/ChatGPT%20Image%20Jun%2023,%202026,%2009_35_49%20AM.png?updatedAt=1782444349713',
-      'https://ik.imagekit.io/amieshomemade/ChatGPT%20Image%20Jun%2028,%202026,%2009_58_40%20AM.png',
-      'https://ik.imagekit.io/amieshomemade/Screenshot%202026-06-26%20at%202.18.46%E2%80%AFPM.png',
-      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(30)_lviUwnaufS.jpg',
-    ],
-    ingredients: ['Coconut', 'Cocoa Powder', 'Salt', 'Sugar'],
-    prices: { '110 G': 180 },
-    rating: 4.5, reviewCount: 48
-  },
-  {
     id: 'm14',
     name: 'Mukhwas Trial Pack',
     category: Category.MUKHWAS,
@@ -501,6 +479,28 @@ export const PRODUCTS: Product[] = [
     ],
     ingredients: ['Cranberries', 'Black Grapes', 'Kismis', 'Almonds', 'Anardana Churan', 'Raw Mango', 'Kharek', 'Coconut', 'Natural Flavouring Substance', 'Black Sesame', 'White Sesame', 'Ajwain', 'Suva (Dill Seeds)', 'Saunf', 'Dhana Dal', 'Amla', 'Turmeric', 'Ginger', 'Black Pepper', 'Black Salt', 'Vanilla Extract', 'Salt', 'Sugar'],
     prices: { '1005 G': 1399 },
+  },
+  {
+    id: 'm9',
+    name: 'Tender Coconut Chocolate Chips',
+    category: Category.MUKHWAS,
+    price: 180,
+    mrp: 199,
+    weight: '110 G',
+    description: 'Handpicked from Kerala\'s sun-drenched groves, our tender coconuts are blended with real cocoa for a rich, chocolatey crunch. High in fibre and naturally satisfying, it\'s the perfect post-meal treat or an energizing snack on the go.',
+    image: 'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(30)_lviUwnaufS.jpg',
+    images: [
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(30)_lviUwnaufS.jpg',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(5).png',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(32)_fsQVa3jys.jpg',
+      'https://ik.imagekit.io/amieshomemade/ChatGPT%20Image%20Jun%2023,%202026,%2009_35_49%20AM.png?updatedAt=1782444349713',
+      'https://ik.imagekit.io/amieshomemade/ChatGPT%20Image%20Jun%2028,%202026,%2009_58_40%20AM.png',
+      'https://ik.imagekit.io/amieshomemade/Screenshot%202026-06-26%20at%202.18.46%E2%80%AFPM.png',
+      'https://ik.imagekit.io/amieshomemade/Untitled%20design%20(30)_lviUwnaufS.jpg',
+    ],
+    ingredients: ['Coconut', 'Cocoa Powder', 'Salt', 'Sugar'],
+    prices: { '110 G': 180 },
+    rating: 4.5, reviewCount: 48
   },
   {
     id: 'm17',
